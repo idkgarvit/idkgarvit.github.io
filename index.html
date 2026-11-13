@@ -307,6 +307,8 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
    ═══════════════════════════════════════════ */
 .seam{position:relative;z-index:4;margin-top:-46px}
 .tear{display:block;width:100%;height:46px;fill:var(--paper)}
+.tear-in{position:relative;z-index:4;margin-top:-46px}
+.paper > .tear-in{position:absolute;top:-46px;left:0;right:0;z-index:4;margin-top:0}
 .seam-body{background:var(--paper);padding:clamp(26px,4vw,44px) 0 0;overflow:clip}
 .polaroid{
   position:absolute;right:clamp(24px,8vw,140px);top:-104px;
@@ -411,64 +413,53 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
 .sticky:nth-child(4){--r:-1.4deg;margin-top:14px;--note:#dbe3e6}
 
 /* ═══════════════════════════════════════════
-   8. INSTRUMENT (dark band)
+   8. CLOSE (the object, as backdrop)
    ═══════════════════════════════════════════ */
-.instrument{
-  position:relative;z-index:1;background:var(--ink);color:var(--paper-3);
-  height:250vh;overflow:clip;border-top:1px solid rgba(0,0,0,.4);
+.close{
+  position:relative;z-index:2;height:100vh;min-height:620px;
+  background:var(--ink);color:var(--paper-3);overflow:clip;
+  display:grid;place-items:center;
 }
-.inst-pin{
-  position:sticky;top:0;height:100vh;display:flex;align-items:center;
-  overflow:clip;
-}
-.inst-copy{position:relative;z-index:2;will-change:transform,opacity}
-.inst-glow{
-  position:absolute;left:60%;top:50%;width:115vmax;height:115vmax;
-  transform:translate(-50%,-50%);pointer-events:none;opacity:.45;
-  background:radial-gradient(circle,rgba(184,134,47,.18),transparent 54%);
-  will-change:opacity;
-}
-.instrument::before{
+.close::before{
   content:'';position:absolute;inset:0;background-image:var(--noise);
-  opacity:.06;mix-blend-mode:screen;pointer-events:none;
+  opacity:.055;mix-blend-mode:screen;pointer-events:none;
 }
+.close > .tear-in{position:absolute;top:0;left:0;right:0;z-index:4;margin-top:0}
 
-.inst-grid{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,90px);align-items:center}
-.inst-kicker{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(248,243,231,.45);margin-bottom:clamp(18px,3vw,28px)}
-.inst-kicker i{font-style:normal;color:var(--bronze)}
-.inst-kicker span{flex:1;height:1px;background:rgba(248,243,231,.14)}
-.inst-title{font-family:var(--serif);font-size:clamp(40px,5.6vw,78px);line-height:.92;letter-spacing:-.025em;color:var(--paper-3)}
-.inst-title em{font-style:italic;color:var(--bronze)}
-.inst-body{margin-top:clamp(18px,2.6vw,26px);font-size:14.5px;line-height:1.75;color:rgba(248,243,231,.66);max-width:44ch}
-.inst-body strong{color:var(--paper-3);font-weight:500}
-.inst-specs{display:flex;flex-wrap:wrap;gap:clamp(16px,3vw,34px);margin-top:clamp(24px,3.4vw,36px);padding-top:clamp(16px,2.4vw,22px);border-top:1px solid rgba(248,243,231,.14)}
-.inst-specs div{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(248,243,231,.42);line-height:1.7}
-.inst-specs b{display:block;font-size:11px;color:var(--paper-3);font-weight:500;letter-spacing:.1em}
+.close-word{
+  position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+  /* the brass occludes the wordmark: alpha cut generated from the render */
+  -webkit-mask-image:url(assets/instrument/ring-cut.webp);
+          mask-image:url(assets/instrument/ring-cut.webp);
+  -webkit-mask-size:var(--ms,820px) var(--ms,820px);
+          mask-size:var(--ms,820px) var(--ms,820px);
+  -webkit-mask-position:var(--mx,50%) var(--my,50%);
+          mask-position:var(--mx,50%) var(--my,50%);
+  -webkit-mask-repeat:no-repeat;
+          mask-repeat:no-repeat;
+}
+.close-word span{
+  display:block;font-family:var(--serif);font-size:clamp(150px,33vw,540px);
+  line-height:.78;letter-spacing:-.045em;white-space:nowrap;
+  color:rgba(248,243,231,.13);
+}
+.close-word em{font-style:italic;color:rgba(224,64,42,.34)}
 
-.inst-final{
-  position:absolute;left:0;top:0;height:100%;width:52%;z-index:3;
-  display:flex;align-items:center;padding:0 var(--pad);
-  pointer-events:none;opacity:0;
+.close-stage{
+  position:relative;width:min(86vh,900px);max-width:92vw;aspect-ratio:1;
+  display:grid;place-items:center;touch-action:pan-y;
 }
-.inst-final span{
-  display:block;max-width:17ch;
-  font-family:var(--serif);font-size:clamp(26px,3.3vw,52px);line-height:1.02;
-  letter-spacing:-.02em;color:var(--paper-3);
+.close-stage canvas{width:100%;height:100%;display:block;cursor:grab;mix-blend-mode:screen}
+.close-stage canvas:active{cursor:grabbing}
+
+.close-foot{
+  position:absolute;left:0;right:0;bottom:0;z-index:3;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  padding:18px var(--pad) 22px;border-top:1px solid rgba(248,243,231,.12);
+  background:linear-gradient(to top,rgba(20,17,13,.9),rgba(20,17,13,0));
 }
-.inst-final em{font-style:italic;color:var(--bronze)}
-.inst-stage{position:relative;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
-.inst-stage canvas{width:min(52vh,470px);height:auto;aspect-ratio:1;cursor:grab;filter:drop-shadow(0 30px 60px rgba(0,0,0,.55))}
-.inst-stage canvas:active{cursor:grabbing}
-.inst-hint{
-  position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);
-  font-family:var(--mono);font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;
-  color:rgba(248,243,231,.4);white-space:nowrap;transition:opacity .4s;
-}
-.inst-stage.touched .inst-hint{opacity:0}
-.inst-caption{
-  position:absolute;right:0;top:-4px;font-family:var(--mono);font-size:8.5px;
-  letter-spacing:.18em;text-transform:uppercase;color:rgba(248,243,231,.32);text-align:right;line-height:1.7;
-}
+.close-foot p,.close-foot a{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(248,243,231,.5)}
+.close-foot a:hover{color:var(--paper-3)}
 
 /* ═══════════════════════════════════════════
    9. ARSENAL
@@ -537,18 +528,32 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
 .board{
   position:relative;margin-top:clamp(26px,4vw,44px);
   display:grid;grid-template-columns:1fr 1fr;
-  column-gap:clamp(34px,5.5vw,88px);row-gap:0;align-items:start;
+  column-gap:clamp(28px,4vw,62px);align-items:start;
+  padding-bottom:clamp(6px,1.6vw,20px);
 }
-.board-string{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
-.board-string path{fill:none;stroke:rgba(224,64,42,.62);stroke-width:1.6;stroke-linecap:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.col{display:grid;align-items:start;min-width:0}
+.col-b{margin-top:clamp(44px,7vw,104px)}
+.col .exhibit + .exhibit{margin-top:clamp(-74px,-5.2vw,-46px)}
+
+/* the lamp you carry across the wall */
+.board::after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:8;
+  background:radial-gradient(520px circle at var(--mx,50%) var(--my,40%),rgba(255,206,138,.15),transparent 68%);
+  mix-blend-mode:screen;opacity:0;transition:opacity .5s;
+}
+.board.lit::after{opacity:1}
 
 .exhibit{
-  position:relative;z-index:2;background:#f6efe0;color:var(--ink);
+  position:relative;background:#f6efe0;color:var(--ink);
   box-shadow:0 26px 54px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.4);
   transform:rotate(calc(var(--r,0deg) + var(--r2,0deg))) translateY(var(--sy,0px)) scale(var(--ss,1));
-  transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s,z-index 0s;
+  transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s;
 }
-.exhibit:hover{transform:rotate(0) translateY(-10px) scale(1.025);box-shadow:0 44px 90px rgba(0,0,0,.62);z-index:9}
+.exhibit::before{
+  content:'';position:absolute;left:clamp(15px,1.7vw,23px);top:0;bottom:0;width:1px;
+  background:rgba(224,64,42,.26);pointer-events:none;
+}
+.exhibit:hover{transform:rotate(0) translateY(-12px) scale(1.03);box-shadow:0 46px 92px rgba(0,0,0,.64);z-index:9}
 .pin{
   position:absolute;left:50%;top:-7px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;
   background:radial-gradient(circle at 34% 30%,#ff8a72,#c22f18 62%,#7a1a0c);
@@ -556,12 +561,12 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
 }
 .pin::after{content:'';position:absolute;left:3px;top:3px;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.65)}
 
-.ex-1{grid-column:1;grid-row:1;--r:-2.4deg}
-.ex-2{grid-column:2;grid-row:1;--r:2.6deg;margin-top:clamp(30px,5vw,74px)}
-.ex-3{grid-column:1;grid-row:2;--r:2.2deg;margin-top:clamp(-34px,-2.2vw,-20px)}
-.ex-4{grid-column:2;grid-row:2;--r:-3deg;margin-top:clamp(-12px,-.8vw,-6px)}
+.ex-1{--r:-2.4deg;z-index:6}
+.ex-2{--r:2.6deg;z-index:5}
+.ex-3{--r:-1.8deg;z-index:4;margin-left:clamp(-56px,-3.8vw,-26px)}
+.ex-4{--r:2deg;z-index:3;margin-right:clamp(-56px,-3.8vw,-26px)}
 
-.ex-pad{padding:clamp(20px,2.4vw,30px)}
+.ex-pad{padding:clamp(20px,2.4vw,30px) clamp(20px,2.4vw,30px) clamp(20px,2.4vw,30px) clamp(34px,3.2vw,46px)}
 .ex-top{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);border-bottom:1px solid rgba(20,17,13,.14);padding-bottom:8px;margin-bottom:14px}
 .ex-tag{font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.14em;background:var(--ink);color:var(--paper);padding:3px 7px;display:inline-block;margin-bottom:10px}
 .ex-tag.red{background:var(--accent)}
@@ -588,14 +593,6 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
 .redact-hint{display:block;margin-top:10px;font-family:var(--mono);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
 .redact-hint b{color:var(--accent);font-weight:700}
 
-.classified{
-  position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) rotate(-10deg);
-  font-family:var(--mono);font-size:clamp(44px,8.4vw,128px);font-weight:700;letter-spacing:.2em;
-  color:rgba(224,64,42,.11);border:6px solid rgba(224,64,42,.13);
-  padding:clamp(8px,1.4vw,20px) clamp(18px,2.6vw,40px);pointer-events:none;z-index:0;white-space:nowrap;
-  opacity:0;transition:opacity .6s;
-}
-.classified.on{opacity:1;animation:thunk .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes thunk{0%{transform:translate(-50%,-50%) rotate(-10deg) scale(1.35);opacity:0}60%{opacity:1}100%{transform:translate(-50%,-50%) rotate(-10deg) scale(1)}}
 
 .evidence-foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:clamp(30px,4vw,50px);padding-top:16px;border-top:1px solid rgba(248,243,231,.14);font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:rgba(248,243,231,.4)}
@@ -604,18 +601,60 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
 /* ═══════════════════════════════════════════
    11. LOG
    ═══════════════════════════════════════════ */
-.log{position:relative;display:grid;gap:clamp(14px,2vw,22px);margin-top:8px}
-.log-item{display:grid;grid-template-columns:92px 1px 1fr;gap:clamp(16px,2.4vw,30px);align-items:start}
-.log-date{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--ink-3);padding-top:6px;text-align:right}
+.log{position:relative;display:grid;gap:clamp(18px,2.6vw,32px);margin-top:8px;--gap:clamp(16px,2.4vw,30px);--date-w:92px}
+.log-item{position:relative;display:grid;grid-template-columns:var(--date-w) 2px minmax(0,1fr);gap:var(--gap);align-items:start}
+.log-date{position:relative;z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--ink-3);padding-top:6px;text-align:right}
 .log-date b{display:block;font-family:var(--serif);font-size:30px;font-weight:400;letter-spacing:-.01em;color:var(--ink);line-height:1}
-.log-rail{position:relative;width:1px;background:var(--line);align-self:stretch}
-.log-rail::before{content:'';position:absolute;left:-4px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
-.log-card{background:var(--paper-3);border:1px solid var(--line);padding:clamp(18px,2.4vw,26px);box-shadow:0 10px 26px rgba(20,17,13,.07);transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s}
+
+/* the thread: running stitch down the spine */
+.log-rail{position:relative;width:2px;align-self:stretch;background:transparent}
+.log-thread{
+  position:absolute;left:calc(var(--date-w) + var(--gap));top:0;bottom:0;width:2px;
+  pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(to bottom,rgba(224,64,42,.92) 0 7px,rgba(224,64,42,.92) 7px,transparent 7px,transparent 13px);
+  transform-origin:top center;transform:scaleY(var(--stitch,1));
+  -webkit-mask-image:linear-gradient(to bottom,#000 0 97%,transparent 100%);
+          mask-image:linear-gradient(to bottom,#000 0 97%,transparent 100%);
+}
+.log-rail::before{
+  content:'';position:absolute;left:-4px;top:9px;width:10px;height:10px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 2px var(--paper),0 2px 5px rgba(20,17,13,.28);z-index:2;
+}
+
+.log-card{
+  position:relative;z-index:1;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(84px,10vw,150px);
+  align-items:center;gap:clamp(14px,2vw,30px);
+  background:var(--paper-3);border:1px solid var(--line);
+  padding:clamp(18px,2.4vw,26px) clamp(16px,2.2vw,28px) clamp(18px,2.4vw,26px) clamp(30px,3vw,42px);
+  box-shadow:0 10px 26px rgba(20,17,13,.07);
+  transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s;
+}
 .log-card:hover{transform:translateX(4px);box-shadow:0 18px 40px rgba(20,17,13,.12)}
-.log-card h3{font-family:var(--sans);font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:4px;letter-spacing:-.01em}
-.log-card p{font-size:12.5px;line-height:1.65;color:var(--ink-2)}
-.log-item.now .log-rail::before{border-color:var(--ink);background:var(--ink)}
+.log-card h3{font-family:var(--sans);font-size:15.5px;font-weight:600;color:var(--ink);margin-bottom:4px;letter-spacing:-.01em}
+.log-card p{font-size:13.5px;line-height:1.62;color:var(--ink-2);max-width:62ch}
+
+/* sewn in: two punched holes at the binding edge */
+.log-card::before,.log-card::after{
+  content:'';position:absolute;left:9px;width:6px;height:6px;border-radius:50%;
+  background:var(--paper);box-shadow:inset 0 1px 2px rgba(20,17,13,.35),0 0 0 1px rgba(20,17,13,.08);
+}
+.log-card::before{top:22%}
+.log-card::after{bottom:22%}
+
+/* the entry stamp */
+.log-num{
+  font-family:var(--serif);font-size:clamp(64px,10.4vw,172px);line-height:.76;
+  letter-spacing:-.05em;text-align:right;user-select:none;margin-right:clamp(-26px,-1.6vw,-8px);
+  color:transparent;-webkit-text-stroke:1px rgba(20,17,13,.17);
+  transition:-webkit-text-stroke-color .45s,color .45s;
+}
+.log-card:hover .log-num{color:rgba(224,64,42,.08);-webkit-text-stroke-color:rgba(224,64,42,.45)}
+
+/* the open entry: the thread frays and stops */
+.log-item.now .log-rail::before{background:var(--paper);border:2px solid var(--accent);box-shadow:0 0 0 2px var(--paper)}
 .log-item.now .log-card{border-style:dashed;background:transparent;box-shadow:none}
+.log-item.now .log-num{color:transparent;-webkit-text-stroke-color:rgba(224,64,42,.34)}
 
 /* ═══════════════════════════════════════════
    12. CONTACT + FOOTER
@@ -644,20 +683,43 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
 .contact-links a:hover{background:var(--ink);border-color:var(--ink);color:var(--paper);transform:translateY(-2px)}
 .contact-links a span{opacity:.5}
 
-/* giant bleeding wordmark */
-.bleed{position:relative;margin-top:clamp(26px,4vw,52px);pointer-events:none;overflow:hidden;line-height:.82}
-.bleed span{
-  display:block;font-family:var(--serif);font-size:clamp(120px,29vw,430px);
-  letter-spacing:-.04em;color:rgba(20,17,13,.13);
-  -webkit-text-stroke:1px rgba(20,17,13,.34);
-  transform:translateY(.03em);white-space:nowrap;
-}
-.bleed span em{font-style:italic;color:rgba(224,64,42,.26);-webkit-text-stroke:1px rgba(224,64,42,.62)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(292px,406px);gap:clamp(36px,5vw,92px);align-items:start}
+.contact-body{min-width:0}
 
-.footer{border-top:1px solid var(--line);padding:22px 0 30px;background:var(--paper);position:relative;z-index:2}
-.footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.footer p,.footer a{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
-.footer a:hover{color:var(--accent)}
+/* return slip */
+.slip{
+  position:relative;transform:rotate(1.3deg);
+  background:var(--paper-3);border:1px solid var(--line);
+  padding:clamp(22px,2.3vw,30px) clamp(20px,2.2vw,28px) clamp(24px,2.8vw,32px);
+  box-shadow:0 22px 50px rgba(20,17,13,.12),0 2px 6px rgba(20,17,13,.07);
+  margin-top:clamp(6px,1.6vw,22px);
+}
+.slip::before{content:'';position:absolute;left:clamp(13px,1.5vw,19px);top:0;bottom:0;width:1px;background:rgba(224,64,42,.26)}
+.slip-tape{
+  position:absolute;left:50%;top:-11px;width:92px;height:23px;margin-left:-46px;
+  background:linear-gradient(175deg,rgba(255,253,246,.78),rgba(226,215,194,.52));
+  border:0;box-shadow:0 1px 2px rgba(0,0,0,.10);
+  -webkit-backdrop-filter:blur(1px);backdrop-filter:blur(1px);
+  clip-path:polygon(2% 0,98% 4%,100% 94%,94% 100%,5% 96%,0 90%,1% 9%);
+  transform:rotate(-1.4deg);
+}
+.slip-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);border-bottom:1px solid var(--line-soft);padding-bottom:10px;margin-bottom:16px}
+.slip-head b{color:var(--ink);font-weight:700}
+.slip-opts{list-style:none;display:grid;gap:9px;margin-bottom:16px}
+.slip-opts li{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.slip-opts i{width:13px;height:13px;flex:none;display:grid;place-items:center;border:1px solid var(--line);background:#fffdf6;font-style:normal;font-size:9px;line-height:1;color:var(--accent)}
+.slip-opts li.on{color:var(--ink)}
+.slip-rows{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;padding-top:14px;border-top:1px dashed var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.slip-rows dt{color:var(--ink-3)}
+.slip-rows dd{color:var(--ink);text-align:right}
+.slip-rows dd em{font-style:normal;color:var(--accent)}
+.slip-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:clamp(20px,2.6vw,28px)}
+.slip-stamp{
+  font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.19em;line-height:1.4;text-transform:uppercase;
+  color:var(--accent);border:2px solid var(--accent);padding:6px 9px;transform:rotate(-7deg);
+  opacity:.66;mix-blend-mode:multiply;text-align:center;white-space:nowrap;
+}
+.slip-hand{font-family:var(--hand);font-size:16px;line-height:1.15;color:var(--ink-3);text-align:right;transform:rotate(-1.5deg)}
 
 .toast{
   position:fixed;left:50%;bottom:28px;z-index:9600;transform:translate(-50%,20px);
@@ -671,24 +733,26 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
    ═══════════════════════════════════════════ */
 @media(max-width:1180px){
   .rail-clock,.rail-sep{display:none}
+  .contact-grid{grid-template-columns:minmax(0,1fr) 330px;gap:clamp(30px,4vw,56px)}
+  .contact-title{font-size:clamp(44px,7.4vw,104px)}
 }
 @media(max-width:1020px){
   .profile-grid{grid-template-columns:1fr;gap:44px}
+  .contact-grid{grid-template-columns:1fr;gap:46px}
+  .contact-title{font-size:clamp(46px,9.4vw,132px)}
+  .slip{max-width:420px;transform:rotate(1deg)}
   .polaroid figcaption span{display:none}
   .stats{max-width:520px}
   .files{grid-template-columns:1fr 1fr}
   .file-card:nth-child(3){grid-column:1/-1;min-height:0}
-  .instrument{height:auto;padding:clamp(56px,8vh,96px) 0}
-  .inst-pin{position:relative;height:auto;display:block}
-  .inst-glow{display:none}
-  .inst-final{position:static;height:auto;width:auto;opacity:1;padding:0 var(--pad);margin-top:30px}
-  .inst-final span{max-width:18ch}
-  .inst-grid{grid-template-columns:1fr;gap:36px}
-  .inst-stage{order:-1}
-  .inst-stage canvas{width:min(40vh,340px)}
-  .board{display:grid;grid-template-columns:1fr;gap:clamp(20px,3vw,28px)}
-  .exhibit{width:100%;--r:0deg;grid-column:auto;grid-row:auto;margin-top:0}
-  .board-string,.classified{display:none}
+  .close{height:auto;min-height:0;padding:clamp(40px,7vh,80px) 0 84px}
+  .close-word span{font-size:52vw}
+  .close-stage{width:min(56vh,460px)}
+  .board{display:flex;flex-direction:column;gap:18px;padding-bottom:0}
+  .col{display:contents}
+  .exhibit{width:100%;--r:0deg;margin:0 !important;z-index:auto}
+  .ex-1{order:1}.ex-2{order:2}.ex-3{order:3}.ex-4{order:4}
+  .board::after{display:none}
 }
 @media(max-width:820px){
   .rail-line{display:none}
@@ -705,9 +769,11 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
   .files{grid-template-columns:1fr}
   .file-card:nth-child(3){grid-column:auto}
   .sec-note{display:none}
-  .log-item{grid-template-columns:58px 1px 1fr;gap:14px}
+  .log{--gap:12px;--date-w:52px}
+  .log-card{grid-template-columns:minmax(0,1fr);padding-left:26px}
+  .log-num{display:none}
+  .log-card::before,.log-card::after{left:7px;width:5px;height:5px}
   .log-date b{font-size:22px}
-  .inst-specs{gap:18px}
 }
 @media(max-width:560px){
   .hero-title{font-size:clamp(56px,18.6vw,96px)}
@@ -722,7 +788,6 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
   .clip{left:20px}
   .stamp{position:static;display:inline-block;margin-top:22px;transform:rotate(-4deg)}
   .email{font-size:15px;word-break:break-all}
-  .footer .wrap{justify-content:flex-start}
   .boot-word{font-size:clamp(44px,15vw,72px)}
 }
 @media(prefers-reduced-motion:reduce){
@@ -732,11 +797,9 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
   .hero-media{inset:0}
   .hero-media video{transform:none}
   .specimen{opacity:1}
-  .instrument{height:auto;padding:clamp(56px,8vh,96px) 0}
-  .inst-pin{position:relative;height:auto;display:block}
-  .inst-glow{display:none}
-  .inst-final{position:static;height:auto;width:auto;opacity:1;padding:0 var(--pad);margin-top:34px}
-  .inst-copy{opacity:1 !important;filter:none !important;transform:none !important}
+  .close{height:auto;min-height:0;padding:clamp(40px,7vh,80px) 0 84px}
+  .close-word span{font-size:52vw}
+  .close-stage{width:min(56vh,460px)}
 }
 </style>
 </head>
@@ -921,34 +984,11 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
   </div>
 </section>
 
-<!-- ═════════ 01.b THE INSTRUMENT ═════════ -->
-<section class="instrument" id="instrument" aria-labelledby="inst-title">
-  <div class="inst-pin">
-  <div class="inst-glow" aria-hidden="true"></div>
-  <div class="wrap inst-grid">
-    <div class="inst-copy">
-      <p class="inst-kicker reveal"><i>01.b</i> The instrument <span></span> Brass / 30 frames</p>
-      <h2 class="inst-title reveal" id="inst-title">A model of the sky<br><em>you can hold.</em></h2>
-      <p class="inst-body reveal">Three great rings, one axis, one core — every orbit in the system reduced to something you can turn in your hands. A file you can't touch is just a claim.</p>
-      <p class="inst-body reveal">So here's mine. <strong>Drag it.</strong></p>
-      <div class="inst-specs reveal">
-        <div><b>Material</b>Brass, patinated</div>
-        <div><b>Rings</b>5 · 2 graduated</div>
-        <div><b>Rendered</b>Blender / EEVEE</div>
-        <div><b>Frames</b>30 · 720²</div>
-      </div>
-    </div>
-    <div class="inst-stage reveal" id="inst-stage">
-      <canvas id="inst-canvas" width="600" height="600" role="img" aria-label="A brass armillary sphere. Drag to rotate it."></canvas>
-      <span class="inst-hint">← drag to rotate →</span>
-    </div>
-  </div>
-  <p class="inst-final" aria-hidden="true"><span>Thirty frames. <em>One turn of the sky.</em></span></p>
-  </div>
-</section>
-
 <!-- ═════════ 02 ARSENAL ═════════ -->
 <section class="paper sec" id="arsenal" style="padding-top:clamp(50px,7vh,80px)">
+  <svg class="tear tear-in" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,44 L0,27.8 L18,28.7 L36,29.7 L54,26.6 L72,26.0 L90,26.3 L108,25.6 L126,29.0 L144,31.8 L162,34.5 L180,32.3 L198,32.7 L216,29.7 L234,29.7 L252,25.6 L270,19.6 L288,21.7 L306,20.9 L324,20.0 L342,20.9 L360,19.9 L378,19.6 L396,21.2 L414,17.5 L432,16.0 L450,14.2 L468,12.2 L486,14.5 L504,16.2 L522,21.0 L540,23.2 L558,27.0 L576,28.8 L594,30.5 L612,29.4 L630,27.5 L648,29.4 L666,28.8 L684,28.4 L702,29.1 L720,29.3 L738,30.9 L756,32.3 L774,31.2 L792,32.7 L810,28.2 L828,26.5 L846,21.0 L864,20.9 L882,19.1 L900,15.5 L918,17.4 L936,21.8 L954,20.9 L972,23.2 L990,19.7 L1008,16.6 L1026,17.2 L1044,16.5 L1062,14.2 L1080,14.8 L1098,18.6 L1116,24.9 L1134,27.6 L1152,27.6 L1170,29.8 L1188,29.3 L1206,28.2 L1224,30.0 L1242,26.0 L1260,27.2 L1278,27.3 L1296,27.6 L1314,31.7 L1332,30.4 L1350,33.0 L1368,29.6 L1386,28.4 L1404,24.0 L1422,20.6 L1440,20.6 L1440,44 Z"/>
+  </svg>
   <div class="wrap">
     <header class="sec-head reveal">
       <span class="sec-num">02</span>
@@ -1011,73 +1051,75 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
     <h2 class="display reveal">Pinned to<br><em>the wall.</em></h2>
 
     <div class="board" id="board">
-      <svg class="board-string" id="board-string" aria-hidden="true"></svg>
-      <span class="classified" id="classified" aria-hidden="true">Classified</span>
 
-      <!-- exhibit 1 -->
-      <article class="exhibit ex-1 reveal" data-pin="1">
-        <i class="pin" aria-hidden="true"></i>
-        <div class="ex-pad">
-          <div class="ex-top"><span>Coordinated disclosure</span><span>2026—01</span></div>
-          <span class="ex-tag red">Hall of fame</span>
-          <h3>SOLARMAN <em>IoT</em></h3>
-          <p>Seven vulnerabilities in an IoT data logger. Reported, confirmed, and held until the disclosure window closes.</p>
-          <ul class="ex-list">
-            <li><b>01</b><span>Hardcoded credentials in the firmware image</span></li>
-            <li><b>02</b><span>Missing authentication on the device API</span></li>
-            <li><b>03</b><span>Unrestricted firmware upload → RCE</span></li>
-            <li><b>04—07</b><span>Withheld until embargo lifts</span></li>
-          </ul>
-          <div class="ex-meta"><span>IoT</span><span>Firmware</span><span>Embargo · 2027</span></div>
-        </div>
-      </article>
-
-      <!-- exhibit 2 -->
-      <article class="exhibit ex-2 reveal" data-pin="2">
-        <i class="pin" aria-hidden="true"></i>
-        <div class="ex-pad">
-          <div class="ex-top"><span>Severity</span><span>P1</span></div>
-          <span class="ex-tag">Polygon · HackerOne</span>
-          <h3>ERC-4337 bundler key</h3>
-          <p>Hardcoded Pimlico bundler API key in a JS bundle with unrestricted <code>eth_sendUserOperation</code> across 7 EVM chains.</p>
-          <p style="margin-top:8px">Proved the full chain without spending gas. Independently found — closed as a duplicate of an earlier report.</p>
-          <a class="ex-link" href="/writeups/pimlico-erc4337-bundler-key.html" data-cursor="read">Read the writeup ↗</a>
-        </div>
-      </article>
-
-      <!-- exhibit 3 -->
-      <article class="exhibit ex-3 reveal" data-pin="3">
-        <i class="pin" aria-hidden="true"></i>
-        <div class="ex-pad">
-          <div class="ex-top"><span>Exhibit</span><span>03</span></div>
-          <span class="ex-tag">Restricted</span>
-          <h3>What I can't show you</h3>
-          <div class="redact-wrap">
-            Reports filed against fintech, cloud and blockchain programs whose policies bar public disclosure —
-            <span class="redact" data-redact>client-side signing flaws in a payments SDK</span>,
-            <span class="redact" data-redact>write-path abuse in a cloud storage bucket policy</span>, and
-            <span class="redact" data-redact>an access-control bypass on an internal admin surface</span>.
+      <div class="col col-a">
+        <!-- exhibit 1 -->
+        <article class="exhibit ex-1 reveal" data-pin="1">
+          <i class="pin" aria-hidden="true"></i>
+          <div class="ex-pad">
+            <div class="ex-top"><span>Coordinated disclosure</span><span>2026—01</span></div>
+            <span class="ex-tag red">Hall of fame</span>
+            <h3>SOLARMAN <em>IoT</em></h3>
+            <p>Seven vulnerabilities in an IoT data logger. Reported, confirmed, and held until the disclosure window closes.</p>
+            <ul class="ex-list">
+              <li><b>01</b><span>Hardcoded credentials in the firmware image</span></li>
+              <li><b>02</b><span>Missing authentication on the device API</span></li>
+              <li><b>03</b><span>Unrestricted firmware upload → RCE</span></li>
+              <li><b>04—07</b><span>Withheld until embargo lifts</span></li>
+            </ul>
+            <div class="ex-meta"><span>IoT</span><span>Firmware</span><span>Embargo · 2027</span></div>
           </div>
-          <span class="redact-hint">↔ <b>drag the black bars</b> to lift the redaction</span>
-        </div>
-      </article>
+        </article>
 
-      <!-- exhibit 4 -->
-      <article class="exhibit ex-4 reveal" data-pin="4">
-        <i class="pin" aria-hidden="true"></i>
-        <div class="ex-pad">
-          <div class="ex-top"><span>Chain of custody</span><span>04</span></div>
-          <span class="ex-tag">Standing record</span>
-          <h3>The running total</h3>
-          <ul class="ex-list">
-            <li><b>12+</b><span>Vulnerability reports filed</span></li>
-            <li><b>05</b><span>Bug bounty platforms</span></li>
-            <li><b>38</b><span>PortSwigger labs cleared</span></li>
-            <li><b>P1</b><span>Highest severity reported</span></li>
-          </ul>
-          <p style="margin-top:12px;font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)">Verified against program records</p>
-        </div>
-      </article>
+        <!-- exhibit 4 -->
+        <article class="exhibit ex-4 reveal" data-pin="4">
+          <i class="pin" aria-hidden="true"></i>
+          <div class="ex-pad">
+            <div class="ex-top"><span>Chain of custody</span><span>04</span></div>
+            <span class="ex-tag">Standing record</span>
+            <h3>The running total</h3>
+            <ul class="ex-list">
+              <li><b>12+</b><span>Vulnerability reports filed</span></li>
+              <li><b>05</b><span>Bug bounty platforms</span></li>
+              <li><b>38</b><span>PortSwigger labs cleared</span></li>
+              <li><b>P1</b><span>Highest severity reported</span></li>
+            </ul>
+            <p style="margin-top:12px;font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)">Verified against program records</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="col col-b">
+        <!-- exhibit 2 -->
+        <article class="exhibit ex-2 reveal" data-pin="2">
+          <i class="pin" aria-hidden="true"></i>
+          <div class="ex-pad">
+            <div class="ex-top"><span>Severity</span><span>P1</span></div>
+            <span class="ex-tag">Polygon · HackerOne</span>
+            <h3>ERC-4337 bundler key</h3>
+            <p>Hardcoded Pimlico bundler API key in a JS bundle with unrestricted <code>eth_sendUserOperation</code> across 7 EVM chains.</p>
+            <p style="margin-top:8px">Proved the full chain without spending gas. Independently found — closed as a duplicate of an earlier report.</p>
+            <a class="ex-link" href="/writeups/pimlico-erc4337-bundler-key.html" data-cursor="read">Read the writeup ↗</a>
+          </div>
+        </article>
+
+        <!-- exhibit 3 -->
+        <article class="exhibit ex-3 reveal" data-pin="3">
+          <i class="pin" aria-hidden="true"></i>
+          <div class="ex-pad">
+            <div class="ex-top"><span>Exhibit</span><span>03</span></div>
+            <span class="ex-tag">Restricted</span>
+            <h3>What I can't show you</h3>
+            <div class="redact-wrap">
+              Reports filed against fintech, cloud and blockchain programs whose policies bar public disclosure —
+              <span class="redact" data-redact>client-side signing flaws in a payments SDK</span>,
+              <span class="redact" data-redact>write-path abuse in a cloud storage bucket policy</span>, and
+              <span class="redact" data-redact>an access-control bypass on an internal admin surface</span>.
+            </div>
+            <span class="redact-hint">↔ <b>drag the black bars</b> to lift the redaction</span>
+          </div>
+        </article>
+      </div>
     </div>
 
     <div class="evidence-foot">
@@ -1101,46 +1143,63 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
       <h2 class="display reveal">Still<br><em>descending.</em></h2>
 
       <div class="log">
-        <div class="log-item reveal">
+        <div class="log-thread" aria-hidden="true"></div>
+        <div class="log-item reveal" data-num="01">
           <div class="log-date"><b>2026</b></div>
           <div class="log-rail" aria-hidden="true"></div>
           <div class="log-card">
-            <h3>P1 Critical — Polygon Technology</h3>
-            <p>ERC-4337 bundler key exploitation chain across 7 EVM chains. Independently reproduced; closed as a duplicate of an earlier report.</p>
+            <div class="log-body">
+              <h3>P1 Critical — Polygon Technology</h3>
+              <p>ERC-4337 bundler key exploitation chain across 7 EVM chains. Independently reproduced; closed as a duplicate of an earlier report.</p>
+            </div>
+            <span class="log-num" aria-hidden="true">01</span>
           </div>
         </div>
-        <div class="log-item reveal">
+        <div class="log-item reveal" data-num="02">
           <div class="log-date"><b>2026</b></div>
           <div class="log-rail" aria-hidden="true"></div>
           <div class="log-card">
-            <h3>Hall of Fame — SOLARMAN IoT</h3>
-            <p>Seven vulnerabilities in an IoT data logger, including unauthenticated firmware RCE. Coordinated disclosure, still under embargo.</p>
+            <div class="log-body">
+              <h3>Hall of Fame — SOLARMAN IoT</h3>
+              <p>Seven vulnerabilities in an IoT data logger, including unauthenticated firmware RCE. Coordinated disclosure, still under embargo.</p>
+            </div>
+            <span class="log-num" aria-hidden="true">02</span>
           </div>
         </div>
-        <div class="log-item reveal">
+        <div class="log-item reveal" data-num="03">
           <div class="log-date"><b>2026</b></div>
           <div class="log-rail" aria-hidden="true"></div>
           <div class="log-card">
-            <h3>First bug bounty submission</h3>
-            <p>Started hunting across 5 platforms — web, cloud, blockchain and IoT. Most of it is quiet; the writeups are the part that survived.</p>
+            <div class="log-body">
+              <h3>First bug bounty submission</h3>
+              <p>Started hunting across 5 platforms — web, cloud, blockchain and IoT. Most of it is quiet; the writeups are the part that survived.</p>
+            </div>
+            <span class="log-num" aria-hidden="true">03</span>
           </div>
         </div>
-        <div class="log-item reveal">
+        <div class="log-item reveal" data-num="04">
           <div class="log-date"><b>2025</b></div>
           <div class="log-rail" aria-hidden="true"></div>
           <div class="log-card">
-            <h3>Started security research</h3>
-            <p>Self-taught offensive security, tool building and vulnerability research. Labs first, then real targets.</p>
+            <div class="log-body">
+              <h3>Started security research</h3>
+              <p>Self-taught offensive security, tool building and vulnerability research. Labs first, then real targets.</p>
+            </div>
+            <span class="log-num" aria-hidden="true">04</span>
           </div>
         </div>
-        <div class="log-item now reveal">
+        <div class="log-item now reveal" data-num="05">
           <div class="log-date"><b>2027</b></div>
           <div class="log-rail" aria-hidden="true"></div>
           <div class="log-card">
-            <h3>Next: SOC analyst (L1) or penetration tester</h3>
-            <p>Looking for a team where I can apply the full spectrum — detection, response and offensive testing — in a professional environment.</p>
+            <div class="log-body">
+              <h3>Next: SOC analyst (L1) or penetration tester</h3>
+              <p>Looking for a team where I can apply the full spectrum — detection, response and offensive testing — in a professional environment.</p>
+            </div>
+            <span class="log-num" aria-hidden="true">05</span>
           </div>
         </div>
+      </div>
       </div>
     </div>
   </div>
@@ -1156,6 +1215,8 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
       <span class="sec-note">no forms, just email</span>
     </header>
 
+    <div class="contact-grid">
+    <div class="contact-body">
     <h2 class="contact-title reveal">Have something<br><em>worth breaking?</em></h2>
     <p class="contact-sub reveal">Open to SOC L1 and penetration testing roles, freelance assessments, and interesting research. I answer everything that isn't a recruitment bot.</p>
 
@@ -1174,18 +1235,51 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
       <a href="https://bugcrowd.com/garvitkanojia9bd121" target="_blank" rel="noopener" data-cursor="bugcrowd">Bugcrowd <span>↗</span></a>
       <a href="/writeups/" data-cursor="read">Writeups <span>↗</span></a>
     </div>
+    </div>
 
-    <div class="bleed" aria-hidden="true"><span>ORB<em>I</em>T</span></div>
+    <aside class="slip reveal" aria-label="Availability at a glance">
+      <span class="slip-tape" aria-hidden="true"></span>
+      <div class="slip-head"><b>Return slip</b><span>Form 05-C</span></div>
+      <ul class="slip-opts">
+        <li class="on"><i>✓</i>SOC analyst · L1</li>
+        <li class="on"><i>✓</i>Penetration testing</li>
+        <li><i></i>Freelance assessment</li>
+        <li><i></i>Research / collab</li>
+      </ul>
+      <dl class="slip-rows">
+        <dt>Based</dt><dd>India</dd>
+        <dt>Clock</dt><dd>IST · UTC+05:30</dd>
+        <dt>Reply</dt><dd>under 24 h</dd>
+        <dt>Status</dt><dd><em>● open</em></dd>
+      </dl>
+      <div class="slip-foot">
+        <span class="slip-stamp">Open<br>for work</span>
+        <span class="slip-hand">tick what<br>applies →</span>
+      </div>
+    </aside>
+    </div>
+
   </div>
 </section>
 
-<footer class="footer">
-  <div class="wrap">
+<!-- ═════════ 06 CLOSE ═════════ -->
+<section class="close" id="close" aria-label="Closing">
+  <svg class="tear tear-in" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,44 L0,27.8 L18,28.7 L36,29.7 L54,26.6 L72,26.0 L90,26.3 L108,25.6 L126,29.0 L144,31.8 L162,34.5 L180,32.3 L198,32.7 L216,29.7 L234,29.7 L252,25.6 L270,19.6 L288,21.7 L306,20.9 L324,20.0 L342,20.9 L360,19.9 L378,19.6 L396,21.2 L414,17.5 L432,16.0 L450,14.2 L468,12.2 L486,14.5 L504,16.2 L522,21.0 L540,23.2 L558,27.0 L576,28.8 L594,30.5 L612,29.4 L630,27.5 L648,29.4 L666,28.8 L684,28.4 L702,29.1 L720,29.3 L738,30.9 L756,32.3 L774,31.2 L792,32.7 L810,28.2 L828,26.5 L846,21.0 L864,20.9 L882,19.1 L900,15.5 L918,17.4 L936,21.8 L954,20.9 L972,23.2 L990,19.7 L1008,16.6 L1026,17.2 L1044,16.5 L1062,14.2 L1080,14.8 L1098,18.6 L1116,24.9 L1134,27.6 L1152,27.6 L1170,29.8 L1188,29.3 L1206,28.2 L1224,30.0 L1242,26.0 L1260,27.2 L1278,27.3 L1296,27.6 L1314,31.7 L1332,30.4 L1350,33.0 L1368,29.6 L1386,28.4 L1404,24.0 L1422,20.6 L1440,20.6 L1440,44 Z"/>
+  </svg>
+
+  <div class="close-word" aria-hidden="true"><span>ORB<em>I</em>T</span></div>
+
+  <div class="close-stage" id="inst-stage">
+    <canvas id="inst-canvas" width="820" height="820" role="img" aria-label="A machined brass containment ring, turning slowly around a black hole at its centre."></canvas>
+  </div>
+
+  <div class="close-foot">
     <p>© 2026 Garvit Kanojia</p>
-    <p>Set in Instrument Serif &amp; JetBrains Mono · armillary rendered in Blender</p>
+    <p class="close-note">the instrument rendered in Blender</p>
     <a href="#top" data-cursor="top">Back to top ↑</a>
   </div>
-</footer>
+</section>
 
 </main>
 
@@ -1391,11 +1485,11 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
   var LINES = {
     hero:      ['00','A file on a singularity'],
     profile:   ['01','The subject — human, 24'],
-    instrument:['01.b','The instrument — brass, 30 frames'],
     arsenal:   ['02','The arsenal — tools of record'],
     findings:  ['03','The evidence — exhibits 01–04'],
     log:       ['04','The log — field entries'],
-    contact:   ['05','The channel — open frequency']
+    contact:   ['05','The channel — open frequency'],
+    close:     ['06','End of file']
   };
   var currentSection = 'hero';
 
@@ -1418,7 +1512,7 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
     if(rail){
       rail.classList.toggle('is-paper', y > heroH * 0.78);
       var inDark = false;
-      ['instrument','findings'].forEach(function(id){
+      ['close','findings'].forEach(function(id){
         var el = document.getElementById(id);
         if(!el) return;
         var r = el.getBoundingClientRect();
@@ -1435,7 +1529,7 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
       rp.style.transform = 'scaleX(' + Math.min(1, Math.max(0, p)).toFixed(4) + ')';
     }
 
-    var ids = ['hero','profile','instrument','arsenal','findings','log','contact'];
+    var ids = ['hero','profile','arsenal','findings','log','contact','close'];
     var active = 'hero';
     for(var i = 0; i < ids.length; i++){
       var el = document.getElementById(ids[i]);
@@ -1498,13 +1592,15 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
     });
   }
 
-  /* ── instrument: 30-frame turntable ──────── */
+  /* ── instrument: 48-frame turntable ──────── */
   (function(){
     var canvas = document.getElementById('inst-canvas');
     var stage = document.getElementById('inst-stage');
+    var readout = document.getElementById('inst-readout');
     if(!canvas || !stage) return;
     var ctx = canvas.getContext('2d');
-    var TOTAL = 30;
+    var W = canvas.width, H = canvas.height;
+    var TOTAL = 48;
     var base = 'assets/instrument/frame_';
     var frames = new Array(TOTAL);
     var loaded = 0;
@@ -1522,8 +1618,12 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
     function draw(i){
       var img = frames[((i % TOTAL) + TOTAL) % TOTAL];
       if(img && img.complete && img.naturalWidth){
-        ctx.clearRect(0,0,600,600);
-        ctx.drawImage(img, 0, 0, 600, 600);
+        ctx.clearRect(0,0,W,H);
+        ctx.drawImage(img, 0, 0, W, H);
+      }
+      if(readout){
+        var a = (i / TOTAL) * 360;
+        readout.textContent = 'AZ ' + (a < 100 ? (a < 10 ? '00' : '0') : '') + a.toFixed(1) + '°';
       }
     }
 
@@ -1575,7 +1675,7 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
     function loop(ts){
       if(auto && !dragging){
         if(!last) last = ts;
-        if(ts - last > 130){
+        if(ts - last > 110){
           current = (current + 1) % TOTAL;
           draw(current);
           last = ts;
@@ -1601,7 +1701,7 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
     stage.addEventListener('pointermove', function(e){
       if(!dragging) return;
       var dx = e.clientX - startX;
-      current = ((Math.round(startFrame - dx / 9) % TOTAL) + TOTAL) % TOTAL;
+      current = ((Math.round(startFrame - dx / 6) % TOTAL) + TOTAL) % TOTAL;
       draw(current);
     });
     function endDrag(e){
@@ -1614,72 +1714,41 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
     stage.addEventListener('pointerup', endDrag);
     stage.addEventListener('pointercancel', endDrag);
     stage.addEventListener('pointerleave', endDrag);
+
+    /* the wordmark's cut must sit exactly over the canvas */
+    var word = document.querySelector('.close-word');
+    function alignMask(){
+      if(!word) return;
+      var sr = canvas.getBoundingClientRect();
+      var wr = word.getBoundingClientRect();
+      if(!sr.width) return;
+      word.style.setProperty('--ms', sr.width.toFixed(1) + 'px');
+      word.style.setProperty('--mx', (sr.left - wr.left).toFixed(1) + 'px');
+      word.style.setProperty('--my', (sr.top - wr.top).toFixed(1) + 'px');
+    }
+    alignMask();
+    window.addEventListener('resize', alignMask);
+    window.addEventListener('load', alignMask);
+    if(window.ScrollTrigger) ScrollTrigger.addEventListener('refresh', alignMask);
   })();
 
-  /* ── evidence wall: string + redaction ───── */
+  /* ── evidence wall: redaction ────────────── */
   (function(){
     var board = document.getElementById('board');
-    var svg = document.getElementById('board-string');
-    if(!board || !svg) return;
+    if(!board) return;
 
-    function buildString(){
-      if(window.innerWidth <= 1020){ svg.innerHTML = ''; return; }
-      var br = board.getBoundingClientRect();
-      var pins = [];
-      board.querySelectorAll('.exhibit').forEach(function(ex){
-        var p = ex.querySelector('.pin');
-        if(!p) return;
-        var r = p.getBoundingClientRect();
-        pins.push({ x: r.left - br.left + r.width/2, y: r.top - br.top + r.height/2 });
+    /* the lamp follows the pointer across the cork */
+    if(!reduce && window.matchMedia('(hover:hover)').matches){
+      board.addEventListener('pointermove', function(e){
+        var br = board.getBoundingClientRect();
+        board.style.setProperty('--mx', ((e.clientX - br.left) / br.width * 100) + '%');
+        board.style.setProperty('--my', ((e.clientY - br.top) / br.height * 100) + '%');
+        board.classList.add('lit');
       });
-      if(pins.length < 2){ svg.innerHTML = ''; return; }
-
-      svg.setAttribute('viewBox', '0 0 ' + br.width + ' ' + br.height);
-      svg.setAttribute('preserveAspectRatio', 'none');
-
-      function f(n){ return n.toFixed(1); }
-      var d = 'M' + f(pins[0].x) + ' ' + f(pins[0].y);
-      for(var i = 1; i < pins.length; i++){
-        var a = pins[i-1], b = pins[i];
-        var mx = (a.x + b.x) / 2 + (i % 2 ? 34 : -34);
-        var my = (a.y + b.y) / 2 + (i % 2 ? -54 : 54);
-        d += ' Q' + f(mx) + ' ' + f(my) + ' ' + f(b.x) + ' ' + f(b.y);
-      }
-      // close the loop back to the first pin
-      var lp = pins[pins.length-1], fp = pins[0];
-      d += ' Q' + f((lp.x+fp.x)/2 + 70) + ' ' + f((lp.y+fp.y)/2 + 30) + ' ' + f(fp.x) + ' ' + f(fp.y);
-
-      svg.innerHTML = '<path d="' + d + '"/>';
-      var path = svg.querySelector('path');
-      if(path && !reduce){
-        var len = path.getTotalLength();
-        path.style.strokeDasharray = len;
-        path.style.strokeDashoffset = len;
-        path.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)';
-        if('IntersectionObserver' in window){
-          var io = new IntersectionObserver(function(entries){
-            entries.forEach(function(en){
-              if(en.isIntersecting){
-                path.style.strokeDashoffset = 0;
-                var cl = document.getElementById('classified');
-                if(cl){ setTimeout(function(){ cl.classList.add('on'); }, 900); }
-                io.disconnect();
-              }
-            });
-          }, {threshold:.25});
-          io.observe(board);
-        } else {
-          path.style.strokeDashoffset = 0;
-        }
-      }
+      board.addEventListener('pointerleave', function(){
+        board.classList.remove('lit');
+      });
     }
-    buildString();
-    var rt;
-    window.addEventListener('resize', function(){
-      clearTimeout(rt);
-      rt = setTimeout(buildString, 220);
-    });
-    if(window.ScrollTrigger) ScrollTrigger.addEventListener('refresh', buildString);
 
     /* redaction drag */
     board.querySelectorAll('.redact').forEach(function(r){
@@ -1727,7 +1796,7 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
     document.querySelector('.hero').classList.add('is-ready');
 
     /* ── reveal: blur-wipe instead of a plain fade ── */
-    var wipeTargets = '.display, .contact-title, .inst-title';
+    var wipeTargets = '.display, .contact-title';
     gsap.utils.toArray('.reveal').forEach(function(el){
       if(el.matches(wipeTargets)) return;
       gsap.fromTo(el, {y:32, opacity:0, filter:'blur(7px)'}, {
@@ -1753,43 +1822,6 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
         yPercent:-14, ease:'none',
         scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}
       });
-    }
-
-    /* ── pinned instrument scene ─────────────────── */
-    if(window.innerWidth > 1020){
-      var instSec   = document.querySelector('.instrument');
-      var instCopy  = document.querySelector('.inst-copy');
-      var instFinal = document.querySelector('.inst-final');
-      var instGlow  = document.querySelector('.inst-glow');
-      var instCv    = document.getElementById('inst-canvas');
-      var instHint  = document.querySelector('.inst-hint');
-
-      if(instSec && instCopy && instCv){
-        var instTl = gsap.timeline({
-          scrollTrigger:{
-            trigger:instSec, start:'top top', end:'bottom bottom',
-            scrub:0.55, invalidateOnRefresh:true,
-            onUpdate:function(self){
-              if(window.__orbitInst) window.__orbitInst.set(self.progress * 0.94);
-            }
-          }
-        });
-
-        instTl
-          .to(instCv,   {scale:1.17, rotate:3, xPercent:-3, duration:.42, ease:'none'}, 0)
-          .to(instGlow, {opacity:1, scale:1.12, duration:.42, ease:'none'}, 0)
-          .to(instHint, {opacity:0, duration:.10, ease:'none'}, 0)
-          .to(instCopy, {opacity:0, y:-42, filter:'blur(4px)', duration:.18, ease:'none'}, .38)
-          .to(instCv,   {scale:1.42, rotate:8, xPercent:-15, duration:.42, ease:'none'}, .58)
-          .fromTo(instFinal, {opacity:0, y:36}, {opacity:1, y:0, duration:.26, ease:'none'}, .58)
-          .to({}, {duration:.16}, 1);
-
-        ScrollTrigger.create({
-          trigger:instSec, start:'top top', end:'bottom bottom',
-          onLeave:function(){ if(window.__orbitInst) window.__orbitInst.release(); },
-          onLeaveBack:function(){ if(window.__orbitInst) window.__orbitInst.release(); }
-        });
-      }
     }
 
     /* ── section numerals drift ──────────────────── */
@@ -1825,21 +1857,25 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
         x:0, opacity:1, duration:0.8, ease:'power3.out',
         scrollTrigger:{trigger:el, start:'top 92%', once:true}, delay:i * 0.03
       });
-      var spine = el.querySelector('.log-rail');
-      if(spine){
-        gsap.fromTo(spine, {scaleY:0, transformOrigin:'top center'}, {
-          scaleY:1, ease:'none',
-          scrollTrigger:{trigger:el, start:'top 96%', end:'top 48%', scrub:true}
-        });
+      if(i === 0){
+        var thread = document.querySelector('.log-thread');
+        if(thread && !reduce){
+          ScrollTrigger.create({
+            trigger:'.log', start:'top 88%', end:'bottom 62%', scrub:true,
+            onUpdate:function(self){
+              thread.style.setProperty('--stitch', self.progress.toFixed(3));
+            }
+          });
+        }
       }
     });
 
-    /* ── the wordmark climbs ─────────────────────── */
-    var bleedWord = document.querySelector('.bleed span');
-    if(bleedWord){
-      gsap.fromTo(bleedWord, {yPercent:26}, {
-        yPercent:-6, ease:'none',
-        scrollTrigger:{trigger:'.contact', start:'top bottom', end:'bottom bottom', scrub:true}
+    /* ── the wordmark drifts behind the object ───── */
+    var closeWord = document.querySelector('.close-word span');
+    if(closeWord){
+      gsap.fromTo(closeWord, {yPercent:14}, {
+        yPercent:-8, ease:'none',
+        scrollTrigger:{trigger:'.close', start:'top bottom', end:'bottom bottom', scrub:true}
       });
     }
 
