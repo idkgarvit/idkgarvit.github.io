@@ -416,20 +416,6 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
 .sticky:nth-child(3){--r:2.2deg;--note:#dde4cf}
 .sticky:nth-child(4){--r:-1.4deg;margin-top:14px;--note:#dbe3e6}
 
-.fieldnote{
-  grid-column:1/-1;position:relative;margin:clamp(14px,1.8vw,22px) 2px 0;
-  padding:22px 20px 16px;background:var(--paper-3);border:1px solid var(--line);
-  transform:rotate(1.2deg);
-  box-shadow:0 16px 34px rgba(20,17,13,.12),0 2px 4px rgba(20,17,13,.06);
-  transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s;
-}
-.fieldnote:hover{transform:rotate(0);box-shadow:0 22px 44px rgba(20,17,13,.16)}
-.fieldnote-tape{position:absolute;left:50%;top:-10px;width:68px;height:19px;transform:translateX(-50%) rotate(-2.2deg);background:rgba(255,253,246,.42);clip-path:polygon(4% 0,96% 3%,100% 92%,93% 100%,6% 97%,0 90%,2% 8%);box-shadow:0 1px 2px rgba(0,0,0,.07)}
-.fieldnote figcaption{font-family:var(--mono);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
-.fieldnote p{font-family:var(--hand);font-size:clamp(28px,3vw,36px);line-height:1.04;color:var(--ink);margin-top:7px}
-.fieldnote p span{position:relative;white-space:nowrap}
-.fieldnote p span::after{content:'';position:absolute;left:-3px;right:-3px;bottom:4px;height:10px;background:rgba(224,64,42,.16);transform:rotate(-.7deg);z-index:-1;border-radius:1px}
-.fieldnote-sign{display:block;font-family:var(--hand);font-size:16px;line-height:1;color:var(--ink-3);text-align:right;margin-top:2px}
 
 /* ═══════════════════════════════════════════
    9. ARSENAL
@@ -958,12 +944,6 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
           <span class="sticky-num">P1</span>
           <span class="sticky-label">Highest reported<br>severity</span>
         </div>
-        <figure class="fieldnote reveal">
-          <span class="fieldnote-tape" aria-hidden="true"></span>
-          <figcaption>Margin note</figcaption>
-          <p>Find it. Prove it.<br><span>Write it down.</span></p>
-          <span class="fieldnote-sign">— G.K.</span>
-        </figure>
       </div>
     </div>
   </div>
