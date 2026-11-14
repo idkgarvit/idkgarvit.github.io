@@ -1,132 +1,313 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Proving Unrestricted Write Access to an ERC-4337 Bundler — Orbit</title>
-<meta name="description" content="How a hardcoded Pimlico API key in wallet.polygon.technology's JS bundle became a proven 7-chain ERC-4337 exploitation chain — without spending gas.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#080b10; --bg2:#0c101a; --bg3:#111726;
-  --fg:#c8d0dc; --fg-m:#7a8494; --fg-d:#3a4250;
-  --cyan:#00d4ff; --crimson:#dc2626; --purple:#a855f7; --green:#00ff88; --orange:#fb923c;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{background:var(--bg);scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--fg);line-height:1.75;font-size:16px}
-::selection{background:var(--cyan);color:var(--bg)}
-::-webkit-scrollbar{width:3px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--crimson),var(--cyan))}
-a{color:var(--cyan);text-decoration:none}
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,11,16,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.05)}
-.nav .inner{max-width:860px;margin:0 auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--fg);font-size:14px}
-.logo span{color:var(--cyan)}
-.nav-links{font-family:'JetBrains Mono',monospace;font-size:12px}
-.nav-links a{color:var(--fg-m)}
-.nav-links a:hover{color:var(--cyan)}
-.wrap{max-width:860px;margin:0 auto;padding:130px 24px 40px}
-.back{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--fg-m)}
-.back:hover{color:var(--cyan)}
-.meta-row{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px;font-family:'JetBrains Mono',monospace;font-size:11px}
-.tag{padding:2px 10px;border-radius:20px;border:1px solid}
-.t-crit{color:var(--crimson);border-color:rgba(220,38,38,.3);background:rgba(220,38,38,.07)}
-.t-web3{color:var(--purple);border-color:rgba(168,85,247,.3);background:rgba(168,85,247,.07)}
-.t-date{color:var(--fg-d)}
-h1.title{font-size:clamp(26px,4.5vw,40px);font-weight:800;color:#fff;line-height:1.2;margin-bottom:14px}
-.standfirst{color:var(--fg-m);font-size:17px;border-left:3px solid var(--cyan);padding-left:18px;margin:26px 0}
-h2{font-family:'JetBrains Mono',monospace;color:var(--cyan);font-size:20px;margin:52px 0 16px;font-weight:700}
-h2::before{content:"## ";color:var(--fg-d)}
-h3{color:#fff;font-size:16px;margin:32px 0 10px;font-weight:600}
-p{margin:14px 0;color:var(--fg)}
-strong{color:#fff}
-code{font-family:'JetBrains Mono',monospace;font-size:.88em;background:var(--bg3);border:1px solid rgba(255,255,255,.06);border-radius:5px;padding:1px 7px;color:var(--green)}
-pre{background:var(--bg2);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:18px 20px;overflow-x:auto;margin:18px 0}
-pre code{background:none;border:none;padding:0;color:var(--fg);font-size:13px;line-height:1.65}
-.callout{background:var(--bg2);border:1px solid rgba(0,212,255,.25);border-radius:10px;padding:18px 22px;margin:22px 0;font-size:14.5px}
-.callout.warn{border-color:rgba(220,38,38,.35)}
-.callout .cl-t{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan);display:block;margin-bottom:6px}
-.callout.warn .cl-t{color:var(--crimson)}
-table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px}
-th{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--fg-m);text-align:left;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.12)}
-td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:top}
-td:first-child{white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:13px}
-.ok{color:var(--green)} .bad{color:var(--crimson)} .warn{color:var(--orange)}
-.hr{border:none;border-top:1px dashed rgba(255,255,255,.12);margin:48px 0}
-footer{border-top:1px solid rgba(255,255,255,.05);margin-top:70px}
-footer .inner{max-width:860px;margin:0 auto;padding:28px 24px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fg-d);display:flex;justify-content:space-between}
-</style>
+<meta name="description" content="How a hardcoded Pimlico API key in wallet.polygon.technology's JS bundle became a proven 7-chain ERC-4337 exploitation chain — without spending gas." />
+<meta name="author" content="Garvit Kanojia (Orbit)" />
+<meta name="theme-color" content="#efe7d6" />
+<link rel="canonical" href="https://idkgarvit.github.io/writeups/pimlico-erc4337-bundler-key.html" />
+<meta property="og:title" content="Proving Unrestricted Write Access to an ERC-4337 Bundler" />
+<meta property="og:description" content="A hardcoded Pimlico key, a reversed wallet factory, and AA error codes used as testimony." />
+<meta property="og:url" content="https://idkgarvit.github.io/writeups/pimlico-erc4337-bundler-key.html" />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://idkgarvit.github.io/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://idkgarvit.github.io/og-image.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23efe7d6'/%3E%3Ctext x='18' y='76' font-family='monospace' font-size='64' font-weight='700' fill='%23e0402a'%3E%2F%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="case.css" />
+<script>
+(function () {
+  var d = document.documentElement;
+  d.classList.add('js');
+  var rm = false, seen = false;
+  try { rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  try { seen = !!sessionStorage.getItem('orbit-case-01'); } catch (e) {}
+  if (!rm && !seen && !location.hash) d.classList.add('intro');
+  setTimeout(function () {
+    if (!d.classList.contains('rv-ready')) d.classList.remove('js', 'intro');
+  }, 3000);
+})();
+</script>
 </head>
 <body>
-<nav class="nav"><div class="inner">
-<a class="logo" href="/writeups/">~/orbit<span>.writeups</span></a>
-<div class="nav-links"><a href="/">portfolio</a></div>
-</div></nav>
 
-<div class="wrap">
-<a class="back" href="/writeups/">&larr; all writeups</a>
-<div class="meta-row">
-<span class="tag t-crit">P1 · DUPED</span>
-<span class="tag t-web3">ERC-4337</span>
-<span class="tag t-web3">Account Abstraction</span>
-<span class="t-date">Polygon Technology · HackerOne · July 2026</span>
+<a class="skip" href="#case">Skip to the file</a>
+
+<!-- ═════════ the jacket ═════════ -->
+<div class="opener" id="opener" role="dialog" aria-modal="true" aria-labelledby="jc-title" tabindex="-1">
+  <div class="opener-meta">
+    <span>Orbit / field files</span>
+    <span>Case 01 <b>·</b> sealed</span>
+  </div>
+
+  <div class="opener-stage">
+    <div class="jacket">
+      <div class="jacket-back" aria-hidden="true">
+        <div class="jb-in">
+          <div class="jb-top">
+            <span>Retained copy</span>
+            <span>No. <b>01</b> / 2026</span>
+          </div>
+          <div class="jb-body">
+            <span class="jb-mark">01</span>
+            <div class="jb-copy">
+              <span class="jb-kicker">Field file · Polygon Technology</span>
+              <h3>Unrestricted write access to an ERC-4337 bundler</h3>
+              <p>Key extraction, factory reversing, and a UserOp built to fail at exactly the right stage.</p>
+            </div>
+          </div>
+          <div class="jb-foot">
+            <span class="jb-line">Filed 07.2026<br>HackerOne · P1</span>
+            <span class="jb-stamp">Declassified</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="jacket-cover" id="cover">
+        <span class="jc-tab">Case file</span>
+        <div class="jc-top"><span>No. 01 / 2026</span><span><b>P1</b></span></div>
+        <p class="jc-kicker">Polygon Technology · HackerOne</p>
+        <h2 class="jc-title" id="jc-title">Unrestricted write access to an ERC-4337 bundler</h2>
+        <div class="jc-meta">
+          <div><span>Chains</span><b>07</b></div>
+          <div><span>Filed</span><b>Jul 2026</b></div>
+          <div><span>Status</span><b>Duplicate</b></div>
+        </div>
+
+        <p class="jc-excerpt">A hardcoded key, a reversed factory, and AA error codes used as testimony.</p>
+
+        <div class="jc-string" aria-hidden="true">
+          <span class="jc-thread jc-thread-l"></span>
+          <span class="jc-thread jc-thread-m"></span>
+          <span class="jc-thread jc-thread-r"></span>
+          <span class="jc-loop jc-loop-a"></span>
+          <span class="jc-loop jc-loop-b"></span>
+          <span class="jc-btn jc-btn-a"></span>
+          <span class="jc-btn jc-btn-b"></span>
+          <svg class="jc-tail" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path pathLength="1" d="M71,50 C71,70 68,82 62,90 C59,94 55,96 51,95" />
+          </svg>
+          <span class="jc-knot"></span>
+        </div>
+
+        <div class="jc-foot">
+          <span class="jc-stamp">Restricted</span>
+          <span class="jc-hand">open the file →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="opener-skip" id="skip-intro" type="button">Skip intro →</button>
 </div>
-<h1 class="title">Proving Unrestricted Write Access to an ERC-4337 Bundler — Without Spending a Rupee of Gas</h1>
-<p class="standfirst">A hardcoded Pimlico API key in wallet.polygon.technology's JavaScript bundle. Anyone can find a leaked key — the interesting part is <em>proving what it can do</em>. This is how reading account-abstraction error codes turned "here's a key leak I can't fully demo" into a verified exploitation chain across 7 EVM chains.</p>
-<h2>The find</h2>
-<p><strong>Target:</strong> Polygon's staking dashboard, <code>wallet.polygon.technology</code>. Standard recon move — pull the JS bundles, grep for secrets. One file stood out: <code>assets/index-BnISb7kF.js</code>.</p>
-<pre><code>$ grep -oP 'pim_[A-Za-z0-9]+' index-BnISb7kF.js
-pim_XuUP[REDACTED]            # value withheld — see Aftermath. Yes, it matters.</code></pre>
-<p>A <strong>Pimlico API key</strong>. Pimlico runs ERC-4337 bundler infrastructure — the service that takes <code>eth_sendUserOperation</code> calls and gets smart-account transactions onto Ethereum chains. A key like this isn't a read-only analytics token. It's a <em>write-capable credential to transaction infrastructure</em>.</p>
-<p>First question: does it work? Second question: what does it work on?</p>
-<pre><code>$ curl -s -X POST "https://api.pimlico.io/v2/137/rpc?apikey=pim_..." \
+
+<!-- ═════════ header ═════════ -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>orbit <i>/ field files</i></a>
+    <nav class="head-nav" aria-label="Site">
+      <a href="/writeups/">The drawer</a>
+      <a href="/">Portfolio <span>↗</span></a>
+    </nav>
+  </div>
+  <span class="read-bar" aria-hidden="true"></span>
+</header>
+
+<main id="page">
+
+  <!-- ═════════ case hero ═════════ -->
+  <header class="case-hero">
+    <div class="wrap">
+      <div class="hero-top rv">
+        <a href="/writeups/"><span aria-hidden="true">←</span> The drawer</a>
+        <span class="hf-r"><b>Field file 01</b><span>Declassified 07.2026</span></span>
+      </div>
+
+      <div class="hero-main">
+        <h1 class="case-title rv" id="case-title" tabindex="-1">
+          Proving <span class="redact" style="--d:.06s">unrestricted</span> write access to an <span class="redact" style="--d:.2s">ERC-4337</span> bundler <em>without spending a rupee of gas</em>
+        </h1>
+
+        <div class="hero-filed rv">
+          <span class="hf-label">Filed under</span>
+          <div class="tags">
+            <span class="tag tag--hot">P1 · duped</span>
+            <span class="tag">ERC-4337</span>
+            <span class="tag">Account abstraction</span>
+            <span class="tag">Key leak</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-lede">
+        <div class="abstract rv">
+          <span class="a-label">Abstract</span>
+          <p>A hardcoded Pimlico API key in wallet.polygon.technology's JavaScript bundle. Anyone can find a leaked key — the interesting part is <em>proving what it can do</em>. This is how reading account-abstraction error codes turned “here's a key leak I can't fully demo” into a verified exploitation chain across 7 EVM chains.</p>
+        </div>
+
+        <div class="hero-stats rv">
+          <div class="hf-read"><span>Read time</span><b>~9 min</b></div>
+          <div class="hf-read"><span>Words</span><b>1,480</b></div>
+          <div class="hf-read"><span>Chains</span><b>07</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-foot">
+      <div class="wrap">
+        <dl class="case-meta rv">
+          <span class="meta-tape" aria-hidden="true"></span>
+          <div><dt>Target</dt><dd>wallet.polygon.technology</dd></div>
+          <div><dt>Program</dt><dd>Polygon Technology <small>HackerOne</small></dd></div>
+          <div><dt>Severity</dt><dd><em>P1</em> · write path</dd></div>
+          <div><dt>Reach</dt><dd>07 EVM chains</dd></div>
+          <div><dt>Filed</dt><dd>July 2026</dd></div>
+          <div><dt>Resolution</dt><dd>Duplicate</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <svg class="tear" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,44 L0,27.8 L18,28.7 L36,29.7 L54,26.6 L72,26.0 L90,26.3 L108,25.6 L126,29.0 L144,31.8 L162,34.5 L180,32.3 L198,32.7 L216,29.7 L234,29.7 L252,25.6 L270,19.6 L288,21.7 L306,20.9 L324,20.0 L342,20.9 L360,19.9 L378,19.6 L396,21.2 L414,17.5 L432,16.0 L450,14.2 L468,12.2 L486,14.5 L504,16.2 L522,21.0 L540,23.2 L558,27.0 L576,28.8 L594,30.5 L612,29.4 L630,27.5 L648,29.4 L666,28.8 L684,28.4 L702,29.1 L720,29.3 L738,30.9 L756,32.3 L774,31.2 L792,32.7 L810,28.2 L828,26.5 L846,21.0 L864,20.9 L882,19.1 L900,15.5 L918,17.4 L936,21.8 L954,20.9 L972,23.2 L990,19.7 L1008,16.6 L1026,17.2 L1044,16.5 L1062,14.2 L1080,14.8 L1098,18.6 L1116,24.9 L1134,27.6 L1152,27.6 L1170,29.8 L1188,29.3 L1206,28.2 L1224,30.0 L1242,26.0 L1260,27.2 L1278,27.3 L1296,27.6 L1314,31.7 L1332,30.4 L1350,33.0 L1368,29.6 L1386,28.4 L1404,24.0 L1422,20.6 L1440,20.6 L1440,44 Z" />
+    </svg>
+  </header>
+
+  <!-- ═════════ body ═════════ -->
+  <div class="case-body">
+    <div class="case-layout">
+
+      <aside class="rail" aria-label="Contents">
+        <div class="rail-top"><span>Contents</span><b>07</b></div>
+        <ol>
+          <li><a href="#s1" data-toc="s1"><span class="n">01</span><span>The find</span></a></li>
+          <li><a href="#s2" data-toc="s2"><span class="n">02</span><span>Why a bundler key is worse</span></a></li>
+          <li><a href="#s3" data-toc="s3"><span class="n">03</span><span>Reversing the factory</span></a></li>
+          <li><a href="#s4" data-toc="s4"><span class="n">04</span><span>Let the errors testify</span></a></li>
+          <li><a href="#s5" data-toc="s5"><span class="n">05</span><span>Reading the verdict</span></a></li>
+          <li><a href="#s6" data-toc="s6"><span class="n">06</span><span>Aftermath</span></a></li>
+          <li><a href="#s7" data-toc="s7"><span class="n">07</span><span>TL;DR</span></a></li>
+        </ol>
+        <div class="rail-foot">
+          <span class="rail-mini">Field file<b>01 / 2026</b></span>
+          <a class="rail-back" href="/writeups/"><span aria-hidden="true">←</span> All files</a>
+        </div>
+      </aside>
+
+      <article class="case" id="case">
+
+        <nav class="toc-inline" aria-label="Contents">
+          <a href="#s1" data-toc="s1"><b>01</b>The find</a>
+          <a href="#s2" data-toc="s2"><b>02</b>Why a key is worse</a>
+          <a href="#s3" data-toc="s3"><b>03</b>The factory</a>
+          <a href="#s4" data-toc="s4"><b>04</b>Error codes</a>
+          <a href="#s5" data-toc="s5"><b>05</b>The verdict</a>
+          <a href="#s6" data-toc="s6"><b>06</b>Aftermath</a>
+          <a href="#s7" data-toc="s7"><b>07</b>TL;DR</a>
+        </nav>
+
+        <h2 id="s1"><span class="h-n">01</span>The find</h2>
+
+        <aside class="mnote">one grep. that's the whole find.</aside>
+        <p><strong>Target:</strong> Polygon's staking dashboard, <code>wallet.polygon.technology</code>. Standard recon move — pull the JS bundles, grep for secrets. One file stood out: <code>assets/index-BnISb7kF.js</code>.</p>
+
+        <figure class="code">
+          <figcaption class="code-head"><span>shell</span><b>01</b></figcaption>
+          <pre><code><span class="p">$</span> grep -oP 'pim_[A-Za-z0-9]+' index-BnISb7kF.js
+pim_XuUP[REDACTED]            <span class="c"># value withheld — see Aftermath. Yes, it matters.</span></code></pre>
+        </figure>
+
+        <aside class="mnote" style="--r:1.2deg">write-capable. not an analytics token.</aside>
+        <p>A <strong>Pimlico API key</strong>. Pimlico runs ERC-4337 bundler infrastructure — the service that takes <code>eth_sendUserOperation</code> calls and gets smart-account transactions onto Ethereum chains. A key like this isn't a read-only analytics token. It's a <em>write-capable credential to transaction infrastructure</em>.</p>
+
+        <p>First question: does it work? Second question: what does it work on?</p>
+
+        <figure class="code">
+          <figcaption class="code-head"><span>shell</span><b>02</b></figcaption>
+          <pre><code><span class="p">$</span> curl -s -X POST "https://api.pimlico.io/v2/137/rpc?apikey=pim_..." \
   -H "content-type: application/json" \
   -d '{"jsonrpc":"2.0","method":"eth_chainId","params":[],"id":1}'
 
-{"jsonrpc":"2.0","result":"0x89","id":1}    # 0x89 = 137 = Polygon mainnet. Live.</code></pre>
-<p>Live on Polygon mainnet. And per Pimlico's URL scheme (<code>/v2/{chainId}/rpc</code>), the same key answered on <strong>Ethereum, Arbitrum, Optimism, Base, Amoy and Sepolia</strong> too. Seven chains, one hardcoded string.</p>
+{"jsonrpc":"2.0","result":"0x89","id":1}    <span class="c"># 0x89 = 137 = Polygon mainnet. Live.</span></code></pre>
+        </figure>
 
-<h2>Why a bundler key is worse than it looks</h2>
-<p>If you've never touched account abstraction (ERC-4337), here's the 30-second version: instead of an EOA signing transactions, users have <strong>smart contract wallets</strong>. Transactions get packaged as <strong>UserOperations</strong>, and a <strong>bundler</strong> submits them on-chain. New wallets are deployed lazily by a <strong>factory</strong> embedded in the UserOp's <code>initCode</code>.</p>
-<p>So a leaked bundler key doesn't just let you "use the API." It potentially lets you:</p>
-<p>1. submit arbitrary UserOps at someone else's infrastructure cost,<br>
-2. deploy new smart wallets through any factory the bundler will simulate,<br>
-3. do both across every chain the key is provisioned for.</p>
-<div class="callout warn"><span class="cl-t">THE PROBLEM</span>
-Every triager's first question: "so did you actually take over a wallet?" No — completing that chain needs gas prefund in a wallet I'd create, plus a valid signature. That's ~$0.008 of MATIC and one ECDSA signature away, but "it would work with more steps" is not a report. I needed proof that didn't cost anything.</div>
-<h2>Reversing the wallet factory</h2>
-<p>The dashboard's JS also referenced Polygon's smart wallet factory. Before crafting any UserOp, I needed to know exactly what that factory deploys — on-chain reversing, no source code needed.</p>
-<pre><code># accountImplementation() selector 0x290ab984 → which implementation do wallets point to?
-$ cast call 0xf6102306...e536 "accountImplementation()(address)"
+        <p>Live on Polygon mainnet. And per Pimlico's URL scheme (<code>/v2/{chainId}/rpc</code>), the same key answered on <strong>Ethereum, Arbitrum, Optimism, Base, Amoy and Sepolia</strong> too. Seven chains, one hardcoded string.</p>
+
+        <h2 id="s2"><span class="h-n">02</span>Why a bundler key is worse than it looks</h2>
+
+        <p>If you've never touched account abstraction (ERC-4337), here's the 30-second version: instead of an EOA signing transactions, users have <strong>smart contract wallets</strong>. Transactions get packaged as <strong>UserOperations</strong>, and a <strong>bundler</strong> submits them on-chain. New wallets are deployed lazily by a <strong>factory</strong> embedded in the UserOp's <code>initCode</code>.</p>
+
+        <aside class="mnote" style="--r:-2deg">the key is the door.<br>the factory is the room.</aside>
+        <p>So a leaked bundler key doesn't just let you “use the API.” It potentially lets you:</p>
+        <ul>
+          <li>submit arbitrary UserOps at someone else's infrastructure cost,</li>
+          <li>deploy new smart wallets through any factory the bundler will simulate,</li>
+          <li>do both across every chain the key is provisioned for.</li>
+        </ul>
+
+        <div class="co co--warn">
+          <span class="co-tape" aria-hidden="true"></span>
+          <span class="co-t">The problem</span>
+          <p>Every triager's first question: “so did you actually take over a wallet?” No — completing that chain needs gas prefund in a wallet I'd create, plus a valid signature. That's ~$0.008 of MATIC and one ECDSA signature away, but “it would work with more steps” is not a report. I needed proof that didn't cost anything.</p>
+        </div>
+
+        <h2 id="s3"><span class="h-n">03</span>Reversing the wallet factory</h2>
+
+        <p>The dashboard's JS also referenced Polygon's smart wallet factory. Before crafting any UserOp, I needed to know exactly what that factory deploys — on-chain reversing, no source code needed.</p>
+
+        <figure class="code">
+          <figcaption class="code-head"><span>cast</span><b>03</b></figcaption>
+          <pre><code><span class="c"># accountImplementation() selector 0x290ab984 → which implementation do wallets point to?</span>
+<span class="p">$</span> cast call 0xf6102306...e536 "accountImplementation()(address)"
 0xD206aC7f...9eC8
 
-# does that implementation speak ERC-4337? scan bytecode for validateUserOp
-# validateUserOp(address,bytes32,uint256,uint256) → selector 0x69cf4295
-$ cast code 0xD206aC7f...9eC8 | grep -c 69cf4295
-0    # ABSENT — this wallet validates signatures through a NON-standard path</code></pre>
-<p>Factory: <code>createAccount(address owner, bytes32 salt, bytes)</code> — selector <code>0x4534137e</code>. Implementation: a smart-account wallet wired to EntryPoint v0.6 (<code>0x5FF1...789</code>) — but with a twist that becomes important later: <strong>no canonical <code>validateUserOp</code> selector in its bytecode.</strong> Polygon's wallet uses a custom validation scheme instead of the stock ERC-4337 dispatcher.</p>
-<div class="callout"><span class="cl-t">GOTCHA WORTH REMEMBERING</span>
-Selector math matters here. <code>createAccount(address,uint256,bytes)</code> hashes to <code>0xef67dc69</code>, but this factory takes a <strong>bytes32 salt</strong>: <code>createAccount(address,bytes32,bytes)</code> = <code>0x4534137e</code>. Craft your <code>initCode</code> with the wrong variant and the factory reverts for a reason that has nothing to do with the vulnerability — and you'll waste hours blaming the bundler.</div>
+<span class="c"># does that implementation speak ERC-4337? scan bytecode for validateUserOp</span>
+<span class="c"># validateUserOp(address,bytes32,uint256,uint256) → selector 0x69cf4295</span>
+<span class="p">$</span> cast code 0xD206aC7f...9eC8 | grep -c 69cf4295
+0    <span class="c"># ABSENT — this wallet validates signatures through a NON-standard path</span></code></pre>
+        </figure>
 
-<h2>The trick: let the error codes testify</h2>
-<p>Here's the core idea. I can't complete a full wallet takeover without gas. But an ERC-4337 bundler processes a UserOp through <strong>distinct validation stages before anything touches a chain state</strong>, and each stage has its own error code. If I submit a UserOp with a deliberately invalid (dummy) signature and watch <em>which</em> stage rejects it, the error code itself becomes my evidence trail:</p>
-<table>
-<tr><th>Stage</th><th>If it fails you see</th><th>What passing means</th></tr>
-<tr><td class="ok">RPC auth</td><td class="bad">401 / 403</td><td>Key valid, endpoint live</td></tr>
-<tr><td class="ok">UserOp parse + simulation entry</td><td class="bad">AA10 / direct reject</td><td>Bundler accepts arbitrary structures</td></tr>
-<tr><td class="ok">initCode execution (factory)</td><td class="bad">AA13</td><td>No AA13 ⇒ factory ran, wallet deployed in simulation</td></tr>
-<tr><td class="ok">EntryPoint routing</td><td class="bad">unknown EntryPoint reject</td><td>Bundler routes to the real EntryPoint</td></tr>
-<tr><td class="warn">wallet-level validation</td><td class="warn">AA23</td><td>Terminal stage reached — only the wallet's own signature check failed</td></tr>
-</table>
-<p>So I built a UserOp with:</p>
-<p>• <code>sender</code> = a fresh address I generated (not allowlisted anywhere)<br>
-• <code>initCode</code> = Polygon's own factory + <code>createAccount(myKey, salt, myKey)</code><br>
-• <code>signature</code> = 65 bytes of <code>0xaa…aa</code> — garbage on purpose<br>
-• <code>callData</code> = empty</p>
-<pre><code>$ curl -s -X POST "https://api.pimlico.io/v2/137/rpc?apikey=pim_..." \
+        <p>Factory: <code>createAccount(address owner, bytes32 salt, bytes)</code> — selector <code>0x4534137e</code>. Implementation: a smart-account wallet wired to EntryPoint v0.6 (<code>0x5FF1...789</code>) — but with a twist that becomes important later: <strong>no canonical <code>validateUserOp</code> selector in its bytecode.</strong> Polygon's wallet uses a custom validation scheme instead of the stock ERC-4337 dispatcher.</p>
+
+        <div class="co co--gotcha flip">
+          <span class="co-tape" aria-hidden="true"></span>
+          <span class="co-t">Gotcha worth remembering</span>
+          <p>Selector math matters here. <code>createAccount(address,uint256,bytes)</code> hashes to <code>0xef67dc69</code>, but this factory takes a <strong>bytes32 salt</strong>: <code>createAccount(address,bytes32,bytes)</code> = <code>0x4534137e</code>. Craft your <code>initCode</code> with the wrong variant and the factory reverts for a reason that has nothing to do with the vulnerability — and you'll waste hours blaming the bundler.</p>
+        </div>
+
+        <h2 id="s4"><span class="h-n">04</span>The trick: let the error codes testify</h2>
+
+        <p>Here's the core idea. I can't complete a full wallet takeover without gas. But an ERC-4337 bundler processes a UserOp through <strong>distinct validation stages before anything touches a chain state</strong>, and each stage has its own error code. If I submit a UserOp with a deliberately invalid (dummy) signature and watch <em>which</em> stage rejects it, the error code itself becomes my evidence trail:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Stage</th><th>If it fails you see</th><th>What passing means</th></tr></thead>
+            <tbody>
+              <tr><td>RPC auth</td><td class="s-bad">401 / 403</td><td>Key valid, endpoint live</td></tr>
+              <tr><td>UserOp parse + simulation entry</td><td class="s-bad">AA10 / direct reject</td><td>Bundler accepts arbitrary structures</td></tr>
+              <tr><td>initCode execution (factory)</td><td class="s-bad">AA13</td><td>No AA13 ⇒ factory ran, wallet deployed in simulation</td></tr>
+              <tr><td>EntryPoint routing</td><td class="s-bad">unknown EntryPoint reject</td><td>Bundler routes to the real EntryPoint</td></tr>
+              <tr><td>wallet-level validation</td><td class="s-warn">AA23</td><td>Terminal stage reached — only the wallet's own signature check failed</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="mnote" style="--r:1.6deg">garbage signature.<br>on purpose.</aside>
+        <p>So I built a UserOp with:</p>
+        <ul>
+          <li><code>sender</code> = a fresh address I generated (not allowlisted anywhere)</li>
+          <li><code>initCode</code> = Polygon's own factory + <code>createAccount(myKey, salt, myKey)</code></li>
+          <li><code>signature</code> = 65 bytes of <code>0xaa…aa</code> — garbage on purpose</li>
+          <li><code>callData</code> = empty</li>
+        </ul>
+
+        <figure class="code">
+          <figcaption class="code-head"><span>eth_sendUserOperation</span><b>04</b></figcaption>
+          <pre><code><span class="p">$</span> curl -s -X POST "https://api.pimlico.io/v2/137/rpc?apikey=pim_..." \
   -H "content-type: application/json" \
   -d '{"jsonrpc":"2.0","method":"eth_sendUserOperation","params":[{
         "sender":"0x67e7...20E7","nonce":"0x0",
@@ -140,37 +321,98 @@ Selector math matters here. <code>createAccount(address,uint256,bytes)</code> ha
       },"0x5FF137D4b0FDCD49DcA30c7CF57E578a026d2789"],"id":1}'
 
 {"error":{"message":"UserOperation reverted during simulation with reason:
- AA23 reverted (or OOG)","code":-32500}}</code></pre>
-<p><strong>AA23.</strong> The best possible rejection.</p>
-<h2>Reading the verdict</h2>
-<p>AA23 means <em>wallet-level signature verification failed</em>. Expected — I sent garbage on purpose. The point is everything that did <strong>not</strong> happen:</p>
-<table>
-<tr><th>Restriction that could have fired</th><th>Expected signal</th><th>Reality</th></tr>
-<tr><td>Sender allowlist</td><td>reject before simulation</td><td class="bad">never fired</td></tr>
-<tr><td>Factory / initCode restriction</td><td class="warn">AA13</td><td class="bad">never fired</td></tr>
-<tr><td>EntryPoint pinning</td><td>unknown-EP reject</td><td class="bad">never fired</td></tr>
-<tr><td>Rate limit / scope cap</td><td>429 / permission error</td><td class="bad">never fired</td></tr>
-</table>
-<p>The bundler authenticated my key, accepted a fully arbitrary UserOp from an unknown sender, executed Polygon's own factory code to deploy a wallet owned by <em>my</em> generated key — all in simulation — and only stopped at the wallet's own validation logic. That's not "a key that can read status." That's <strong>unrestricted write-path access to transaction infrastructure</strong>, and the only thing between me and execution was a dust gas prefund (~0.001 MATIC).</p>
-<div class="callout"><span class="cl-t">THE GENERALIZABLE LESSON</span>
-When you can't complete an exploitation chain, don't stop at "I couldn't demo it." Find the protocol's <strong>stage-gated error codes</strong> and make each stage testify. A transition between two error codes (AA23 with dummy sig vs. AA13 with broken initCode) is protocol-defined proof of exactly how far your access reaches. This works anywhere systems validate in stages: OAuth flows, JWT libraries, SAML, cloud IAM policy evaluation.</div>
-<div class="callout warn"><span class="cl-t">WHY AA23 AND NOT AA21</span>
-On a stock ERC-4337 wallet, a valid-signature-but-no-gas UserOp dies with <code>AA21</code> (prefund too low) — which is why my first instinct was to chase AA21 as "proof." But this implementation has no canonical <code>validateUserOp</code>, so its custom validator rejects the garbage signature first: <code>AA23</code>. Don't treat either code as "better proof" — both mean the op sailed through the bundler's entire pre-wallet pipeline. Read the implementation before interpreting the code.</div>
+ <span class="hl">AA23</span> reverted (or OOG)","code":-32500}}</code></pre>
+        </figure>
 
-<h2>Aftermath</h2>
-<p>Reported to Polygon Technology via HackerOne as P1 in July 2026, with the full chain: key extraction → factory reversing → UserOp craft → stage-by-stage evidence. It was resolved as a <strong>duplicate</strong> — someone else had reported the same key first. Which is its own validation: two independent researchers hit the same hardcoded credential in the same bundle.</p>
-<p>One uncomfortable footnote: at publication — roughly a month after the report — the key <strong>still authenticated successfully</strong> against Pimlico's API. Sometimes the slowest part of a leak isn't the finding. It's the rotation.</p>
+        <p><strong>AA23.</strong> The best possible rejection.</p>
 
-<h2>TL;DR for the next hunter</h2>
-<p>1. JS-bundle grepping finds keys. Error-code analysis proves what they do.<br>
-2. ERC-4337 cheat sheet: <code>AA13</code> = factory/initCode failed · <code>AA23</code> = wallet rejected signature (everything upstream passed) · <code>AA21</code> = wallet validated but insufficient prefund.<br>
-3. Verify factories before trusting them: <code>accountImplementation()</code> returns the implementation; scan its bytecode for <code>0x69cf4295</code>. Absent = custom validator → expect AA23 on dummy-sig probes. Present = stock flow → AA21 means you're one prefund away from execution.<br>
-4. Watch selector variants — bytes32 salt vs uint256 salt produce different function signatures and different reverts.<br>
-5. A write-capable key with no demonstrated spend is still a finding. Frame it as infrastructure access, and let the error codes carry the impact story.</p>
+        <h2 id="s5"><span class="h-n">05</span>Reading the verdict</h2>
 
-<hr class="hr">
-<p style="font-size:13px;color:var(--fg-m)">Written by <strong style="color:var(--cyan)">Orbit</strong> — infrared security research. Find more at the <a href="/writeups/">writeups index</a> or the <a href="/">portfolio</a>.</p>
-</div>
-<footer><div class="inner"><span>orbit © 2026</span><span><a href="/writeups/">all writeups</a> · <a href="/">portfolio</a></span></div></footer>
+        <p>AA23 means <em>wallet-level signature verification failed</em>. Expected — I sent garbage on purpose. The point is everything that did <strong>not</strong> happen:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Restriction that could have fired</th><th>Expected signal</th><th>Reality</th></tr></thead>
+            <tbody>
+              <tr><td>Sender allowlist</td><td>reject before simulation</td><td class="s-bad">never fired</td></tr>
+              <tr><td>Factory / initCode restriction</td><td class="s-warn">AA13</td><td class="s-bad">never fired</td></tr>
+              <tr><td>EntryPoint pinning</td><td>unknown-EP reject</td><td class="s-bad">never fired</td></tr>
+              <tr><td>Rate limit / scope cap</td><td>429 / permission error</td><td class="s-bad">never fired</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="mnote" style="--r:-1.1deg">four gates.<br>none of them closed.<span class="stamp-sm">AA23</span></aside>
+        <p>The bundler authenticated my key, accepted a fully arbitrary UserOp from an unknown sender, executed Polygon's own factory code to deploy a wallet owned by <em>my</em> generated key — all in simulation — and only stopped at the wallet's own validation logic. That's not “a key that can read status.” That's <strong>unrestricted write-path access to transaction infrastructure</strong>, and the only thing between me and execution was a dust gas prefund (~0.001 MATIC).</p>
+
+        <div class="co co--info">
+          <span class="co-tape" aria-hidden="true"></span>
+          <span class="co-t">The generalizable lesson</span>
+          <p>When you can't complete an exploitation chain, don't stop at “I couldn't demo it.” Find the protocol's <strong>stage-gated error codes</strong> and make each stage testify. A transition between two error codes (AA23 with dummy sig vs. AA13 with broken initCode) is protocol-defined proof of exactly how far your access reaches. This works anywhere systems validate in stages: OAuth flows, JWT libraries, SAML, cloud IAM policy evaluation.</p>
+        </div>
+
+        <div class="co co--warn flip">
+          <span class="co-tape" aria-hidden="true"></span>
+          <span class="co-t">Why AA23 and not AA21</span>
+          <p>On a stock ERC-4337 wallet, a valid-signature-but-no-gas UserOp dies with <code>AA21</code> (prefund too low) — which is why my first instinct was to chase AA21 as “proof.” But this implementation has no canonical <code>validateUserOp</code>, so its custom validator rejects the garbage signature first: <code>AA23</code>. Don't treat either code as “better proof” — both mean the op sailed through the bundler's entire pre-wallet pipeline. Read the implementation before interpreting the code.</p>
+        </div>
+
+        <h2 id="s6"><span class="h-n">06</span>Aftermath</h2>
+
+        <aside class="mnote" style="--r:1.3deg">someone else<br>got there first.</aside>
+        <p>Reported to Polygon Technology via HackerOne as P1 in July 2026, with the full chain: key extraction → factory reversing → UserOp craft → stage-by-stage evidence. It was resolved as a <strong>duplicate</strong> — someone else had reported the same key first. Which is its own validation: two independent researchers hit the same hardcoded credential in the same bundle.</p>
+
+        <p>One uncomfortable footnote: at publication — roughly a month after the report — the key <strong>still authenticated successfully</strong> against Pimlico's API. Sometimes the slowest part of a leak isn't the finding. It's the rotation.</p>
+
+        <aside class="verdict">
+          <div>
+            <p class="vd-label">Case status</p>
+            <dl>
+              <dt>Reported</dt><dd>July 2026</dd>
+              <dt>Channel</dt><dd>HackerOne · P1</dd>
+              <dt>Resolution</dt><dd><em>Duplicate</em></dd>
+              <dt>Key at publication</dt><dd><em>Still live</em></dd>
+            </dl>
+          </div>
+          <span class="vd-stamp">Duplicate</span>
+        </aside>
+
+        <h2 id="s7"><span class="h-n">07</span>TL;DR for the next hunter</h2>
+
+        <aside class="mnote" style="--r:-1.8deg">steal this<br>checklist.</aside>
+        <ol>
+          <li>JS-bundle grepping finds keys. Error-code analysis proves what they do.</li>
+          <li>ERC-4337 cheat sheet: <code>AA13</code> = factory/initCode failed · <code>AA23</code> = wallet rejected signature (everything upstream passed) · <code>AA21</code> = wallet validated but insufficient prefund.</li>
+          <li>Verify factories before trusting them: <code>accountImplementation()</code> returns the implementation; scan its bytecode for <code>0x69cf4295</code>. Absent = custom validator → expect AA23 on dummy-sig probes. Present = stock flow → AA21 means you're one prefund away from execution.</li>
+          <li>Watch selector variants — bytes32 salt vs uint256 salt produce different function signatures and different reverts.</li>
+          <li>A write-capable key with no demonstrated spend is still a finding. Frame it as infrastructure access, and let the error codes carry the impact story.</li>
+        </ol>
+
+        <div class="case-end">
+          <div class="end-sig">
+            <span class="sig">orbit</span>
+            <span class="who">Garvit Kanojia<br>Security research</span>
+          </div>
+          <div class="end-links">
+            <a class="btn btn--red" href="/writeups/"><span aria-hidden="true">←</span> Back to the drawer</a>
+            <a class="btn" href="/">Portfolio <span>↗</span></a>
+          </div>
+        </div>
+
+      </article>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2026 Garvit Kanojia</p>
+    <p>Field file 01 · set in Instrument Serif &amp; JetBrains Mono</p>
+    <a href="#case-title">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="case.js"></script>
 </body>
 </html>
