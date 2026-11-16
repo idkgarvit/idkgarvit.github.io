@@ -596,6 +596,19 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
 .log-card:hover{transform:translateX(4px);box-shadow:0 18px 40px rgba(20,17,13,.12)}
 .log-card h3{font-family:var(--sans);font-size:15.5px;font-weight:600;color:var(--ink);margin-bottom:4px;letter-spacing:-.01em}
 .log-card p{font-size:13.5px;line-height:1.62;color:var(--ink-2);max-width:62ch}
+.log-meta{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 22px;
+  margin-top:14px;padding-top:11px;border-top:1px dashed var(--line-soft);
+}
+.log-meta > span{display:grid;gap:3px;min-width:0}
+.log-meta i{font-family:var(--mono);font-size:7.5px;font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+.log-meta b{font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.02em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log-meta .st{display:inline-flex;align-items:center;gap:6px}
+.log-meta .st::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--ink-3);flex:none}
+.log-meta .st--closed::before{background:var(--ink-3)}
+.log-meta .st--hold::before{background:var(--bronze)}
+.log-meta .st--open::before{background:var(--olive)}
+.log-meta .st--next::before{background:var(--accent)}
 
 /* sewn in: two punched holes at the binding edge */
 .log-card::before,.log-card::after{
@@ -740,6 +753,8 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
   .log-card{padding-left:26px}
   .log-card::before,.log-card::after{left:7px;width:5px;height:5px}
   .log-date b{font-size:22px}
+  .log-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px}
+  .log-meta b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35}
 }
 @media(max-width:560px){
   .hero-title{font-size:clamp(56px,18.6vw,96px)}
@@ -1117,6 +1132,7 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
             <div class="log-body">
               <h3>P1 Critical — Polygon Technology</h3>
               <p>ERC-4337 bundler key exploitation chain across 7 EVM chains. Independently reproduced; closed as a duplicate of an earlier report.</p>
+              <div class="log-meta"><span><i>Program</i><b>Polygon · HackerOne</b></span><span><i>Surface</i><b>ERC-4337</b></span><span><i>Status</i><b class="st st--closed">Duplicate</b></span><span><i>Filed</i><b>07.2026</b></span></div>
             </div>
             <span class="log-num" aria-hidden="true">01</span>
           </div>
@@ -1128,6 +1144,7 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
             <div class="log-body">
               <h3>Hall of Fame — SOLARMAN IoT</h3>
               <p>Seven vulnerabilities in an IoT data logger, including unauthenticated firmware RCE. Coordinated disclosure, still under embargo.</p>
+              <div class="log-meta"><span><i>Program</i><b>SOLARMAN</b></span><span><i>Surface</i><b>IoT firmware</b></span><span><i>Status</i><b class="st st--hold">Embargo</b></span><span><i>Filed</i><b>05.2026</b></span></div>
             </div>
             <span class="log-num" aria-hidden="true">02</span>
           </div>
@@ -1139,6 +1156,7 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
             <div class="log-body">
               <h3>First bug bounty submission</h3>
               <p>Started hunting across 5 platforms — web, cloud, blockchain and IoT. Most of it is quiet; the writeups are the part that survived.</p>
+              <div class="log-meta"><span><i>Program</i><b>5 platforms</b></span><span><i>Surface</i><b>Web · cloud</b></span><span><i>Status</i><b class="st st--open">Open</b></span><span><i>Filed</i><b>02.2026</b></span></div>
             </div>
             <span class="log-num" aria-hidden="true">03</span>
           </div>
@@ -1150,6 +1168,7 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
             <div class="log-body">
               <h3>Started security research</h3>
               <p>Self-taught offensive security, tool building and vulnerability research. Labs first, then real targets.</p>
+              <div class="log-meta"><span><i>Program</i><b>Self-directed</b></span><span><i>Surface</i><b>Labs</b></span><span><i>Status</i><b class="st st--open">Ongoing</b></span><span><i>Filed</i><b>11.2025</b></span></div>
             </div>
             <span class="log-num" aria-hidden="true">04</span>
           </div>
@@ -1161,6 +1180,7 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
             <div class="log-body">
               <h3>Next: SOC analyst (L1) or penetration tester</h3>
               <p>Looking for a team where I can apply the full spectrum — detection, response and offensive testing — in a professional environment.</p>
+              <div class="log-meta"><span><i>Program</i><b>Open to work</b></span><span><i>Surface</i><b>SOC · pentest</b></span><span><i>Status</i><b class="st st--next">Open</b></span><span><i>Filed</i><b>2027</b></span></div>
             </div>
             <span class="log-num" aria-hidden="true">05</span>
           </div>
