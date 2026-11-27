@@ -432,9 +432,10 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
   display:flex;flex-direction:column;min-height:290px;overflow:hidden;
 }
 .file-card:hover{transform:rotate(0) translateY(-8px);box-shadow:0 30px 60px rgba(20,17,13,.16)}
-.file-card:nth-child(1){--r:-1.1deg}
-.file-card:nth-child(2){--r:.7deg}
-.file-card:nth-child(3){--r:-.5deg}
+.file-card:nth-child(1){--r:0deg}
+.file-card:nth-child(2){--r:-.8deg}
+.file-card:nth-child(3){--r:.6deg}
+.file-card:nth-child(4){--r:-.4deg}
 .file-tab{
   position:absolute;top:-1px;left:22px;
   font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.16em;
@@ -452,6 +453,37 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
   content:attr(data-n);position:absolute;right:8px;bottom:-26px;
   font-family:var(--serif);font-size:110px;line-height:1;color:rgba(20,17,13,.045);pointer-events:none;
 }
+/* feature file: ONIONTRACE */
+.file-card--feature{
+  grid-column:1/-1;display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);
+  align-items:center;gap:clamp(24px,3.6vw,54px);
+  min-height:0;padding:clamp(26px,3vw,40px);
+  background:linear-gradient(180deg,#f3ecdc,#ece3cf);
+}
+.fc-body{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.file-card--feature p{flex:none}
+.file-card--feature h3{font-size:clamp(34px,4.2vw,52px)}
+.fc-stats{display:flex;gap:clamp(18px,2.6vw,34px);margin-top:22px;padding-top:16px;border-top:1px solid var(--line-soft);width:100%}
+.fc-stats b{display:block;font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1;color:var(--ink);letter-spacing:-.01em}
+.fc-stats span{display:block;margin-top:5px;font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.fc-shot{
+  position:relative;margin:0;padding:9px 9px 32px;background:#f8f3e7;
+  border:1px solid rgba(20,17,13,.14);
+  box-shadow:0 18px 40px rgba(20,17,13,.18),0 2px 5px rgba(20,17,13,.08);
+  transform:rotate(1.2deg);transition:transform .5s cubic-bezier(.22,1,.36,1);
+}
+.file-card--feature:hover .fc-shot{transform:rotate(0)}
+.fc-shot img{display:block;width:100%;height:auto;border:1px solid rgba(20,17,13,.16)}
+.fc-shot figcaption{position:absolute;left:0;right:0;bottom:9px;text-align:center;font-family:var(--mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+.fc-tape{
+  position:absolute;top:-12px;left:50%;width:92px;height:23px;z-index:2;
+  transform:translateX(-50%) rotate(-2deg);
+  background:rgba(216,199,164,.78);border:1px solid rgba(255,255,255,.4);
+  box-shadow:0 1px 3px rgba(20,17,13,.14);
+  -webkit-backdrop-filter:blur(1px);backdrop-filter:blur(1px);
+}
+.file-card--feature .file-arrow{top:16px;bottom:auto}
 .arsenal-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:clamp(26px,4vw,40px);padding-top:18px;border-top:1px solid var(--line-soft);flex-wrap:wrap}
 .arsenal-foot p{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
 .text-link{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--accent);padding-bottom:2px;display:inline-flex;gap:8px;align-items:center}
@@ -725,7 +757,11 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
   .polaroid figcaption span{display:none}
   .stats{max-width:520px}
   .files{grid-template-columns:1fr 1fr}
-  .file-card:nth-child(3){grid-column:1/-1;min-height:0}
+  .file-card:nth-child(4){grid-column:1/-1;min-height:0}
+  .file-card:nth-child(4) p{max-width:64ch}
+  .file-card--feature{grid-template-columns:1fr;align-items:start}
+  .file-card--feature p{max-width:64ch}
+  .file-card--feature .fc-shot{width:100%}
   .footer .wrap{justify-content:flex-start}
   .evidence-ring{display:none}
   .board{display:flex;flex-direction:column;gap:18px;padding-bottom:0}
@@ -747,7 +783,7 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
   .specimen{left:50%;width:min(70vh,92vw);opacity:.5}
   .spec-ro{display:none}
   .files{grid-template-columns:1fr}
-  .file-card:nth-child(3){grid-column:auto}
+  .file-card:nth-child(4){grid-column:auto}
   .sec-note{display:none}
   .log{--gap:12px;--date-w:52px}
   .log-card{padding-left:26px}
@@ -764,6 +800,9 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
   .log-card{grid-template-columns:minmax(0,1fr)}
   .log-num{display:none}
   .stats{gap:10px}
+  .fc-stats{gap:16px}
+  .fc-stats b{font-size:22px}
+  .fc-shot{padding:7px 7px 28px}
   .sticky{min-height:118px}
   .sticky:nth-child(2),.sticky:nth-child(4){margin-top:0}
   .sheet{padding:46px 20px 32px 30px}
@@ -983,8 +1022,29 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
     </div>
 
     <div class="files">
-      <a class="file-card reveal" href="https://github.com/idkgarvit/LIDRA" target="_blank" rel="noopener" data-n="01" data-tilt data-cursor="github">
-        <span class="file-tab">01 / OWN</span>
+      <a class="file-card file-card--feature reveal" href="https://github.com/idkgarvit/oniontrace" target="_blank" rel="noopener" data-tilt data-cursor="github">
+        <div class="fc-body">
+          <span class="file-tab">01 / RESEARCH</span>
+          <div class="file-meta"><span>Python</span><span>OSINT</span><span>MIT</span></div>
+          <h3>ONIONTRACE</h3>
+          <p>Passive OSINT for Tor onion services. Collects only what an anonymous visitor can see, extracts typed artefacts with provenance, and proposes operator links — each carrying a score and the check that produced it.</p>
+          <div class="fc-stats">
+            <div><b>838</b><span>Tests</span></div>
+            <div><b>1.000</b><span>Precision</span></div>
+            <div><b>3,018</b><span>Certificates</span></div>
+          </div>
+          <div class="file-tags"><span>Tor</span><span>OSINT</span><span>Graph</span><span>Python</span></div>
+        </div>
+        <figure class="fc-shot">
+          <span class="fc-tape" aria-hidden="true"></span>
+          <img src="assets/oniontrace-console.webp" alt="The ONIONTRACE analyst console: an identity graph of onion services with scored links and one contested edge marked in amber." width="1605" height="927" loading="lazy" decoding="async">
+          <figcaption>Analyst console · identity graph</figcaption>
+        </figure>
+        <span class="file-arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="file-card reveal" href="https://github.com/idkgarvit/LIDRA" target="_blank" rel="noopener" data-n="02" data-tilt data-cursor="github">
+        <span class="file-tab">02 / OWN</span>
         <div class="file-meta"><span>Python</span><span>Host IDS</span></div>
         <h3>LIDRA</h3>
         <p>Lightweight host IDS/IPS. Detects from real packets and Linux logs, then blocks the source with an auditable firewall rule. False-positive budget enforced in CI.</p>
@@ -992,8 +1052,8 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
         <span class="file-arrow" aria-hidden="true">↗</span>
       </a>
 
-      <a class="file-card reveal" href="https://github.com/idkgarvit/OBSIDIOS" target="_blank" rel="noopener" data-n="02" data-tilt data-cursor="github">
-        <span class="file-tab">02 / OWN</span>
+      <a class="file-card reveal" href="https://github.com/idkgarvit/OBSIDIOS" target="_blank" rel="noopener" data-n="03" data-tilt data-cursor="github">
+        <span class="file-tab">03 / OWN</span>
         <div class="file-meta"><span>Python</span><span>Platform</span></div>
         <h3>OBSIDIOS</h3>
         <p>Autonomous network security platform with AI-driven CVE mapping, attack-path simulation, a 3D dashboard and Discord alerting.</p>
@@ -1001,8 +1061,8 @@ html.has-cursor input,html.has-cursor textarea{cursor:auto !important}
         <span class="file-arrow" aria-hidden="true">↗</span>
       </a>
 
-      <a class="file-card reveal" href="https://github.com/TacShot/hyntel" target="_blank" rel="noopener" data-n="03" data-tilt data-cursor="github">
-        <span class="file-tab">03 / CO-BUILT</span>
+      <a class="file-card reveal" href="https://github.com/TacShot/hyntel" target="_blank" rel="noopener" data-n="04" data-tilt data-cursor="github">
+        <span class="file-tab">04 / CO-BUILT</span>
         <div class="file-meta"><span>Python</span><span>Audit</span></div>
         <h3>HYNTEL</h3>
         <p>Security audit script that automates intel gathering and vulnerability identification during internal assessments. Map networks, surface risk.</p>
